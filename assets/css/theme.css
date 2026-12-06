@@ -41,6 +41,37 @@ body {
   font-family: var(--font-mono);
 }
 
+/* Unified Bilingual Typography System */
+.hero-subtitle-th {
+  font-family: var(--font-thai);
+  color: rgba(254, 215, 170, 0.92); /* text-orange-200/90 */
+  font-weight: 500;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  color: #06132A;
+}
+
+.section-subtitle-th {
+  font-family: var(--font-thai);
+  color: #64748B;
+  font-weight: 500;
+}
+
+.card-title-th {
+  font-family: var(--font-thai);
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.body-th {
+  font-family: var(--font-thai);
+  color: #475569;
+  line-height: 1.75;
+}
+
 /* Scroll Progress Bar */
 #scroll-progress {
   position: fixed;
