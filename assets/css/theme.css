@@ -42,10 +42,17 @@ body {
 }
 
 /* Unified Bilingual Typography System */
+.hero-title-gradient {
+  background: linear-gradient(90deg, #FB923C 0%, #FDBA74 45%, #EA580C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .hero-subtitle-th {
   font-family: var(--font-thai);
-  color: rgba(254, 215, 170, 0.92); /* text-orange-200/90 */
-  font-weight: 500;
+  color: #FB923C; /* Vivid RMUTT orange-400 for crisp Thai readability on dark navy */
+  font-weight: 600;
 }
 
 .section-title {
@@ -99,9 +106,9 @@ body {
 /* Hero atmospheric background (RMUTT Navy & Orange) */
 .hero-conservatory {
   background:
-    radial-gradient(circle at 78% 22%, rgba(249, 115, 22, 0.24), transparent 46%),
-    radial-gradient(circle at 18% 82%, rgba(37, 99, 235, 0.22), transparent 44%),
-    linear-gradient(135deg, rgba(6, 19, 42, 0.93) 0%, rgba(10, 29, 61, 0.87) 55%, rgba(6, 19, 42, 0.96) 100%),
+    radial-gradient(circle at 78% 22%, rgba(249, 115, 22, 0.32), transparent 48%),
+    radial-gradient(circle at 18% 82%, rgba(37, 99, 235, 0.24), transparent 44%),
+    linear-gradient(135deg, rgba(6, 19, 42, 0.92) 0%, rgba(10, 29, 61, 0.86) 55%, rgba(6, 19, 42, 0.96) 100%),
     url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1920&q=80');
   background-size: cover;
   background-position: center;
