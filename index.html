@@ -3,283 +3,255 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Western Music Education - RMUTT</title>
-
+    <title>Western Music Education — RMUTT</title>
+    <meta name="description" content="หลักสูตรศึกษาศาสตรบัณฑิต สาขาวิชาดนตรีสากลศึกษา (4 ปี) คณะศิลปกรรมศาสตร์ มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี">
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        body {
-            font-family: 'Prompt', sans-serif;
-        }
-
-        .hero-bg {
-            background:
-            linear-gradient(rgba(5,15,35,.8),rgba(5,15,35,.8)),
-            url('https://images.unsplash.com/photo-1511379938547-c1f69419868d');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/theme.css">
 </head>
+<body class="bg-[#F8FAFC] text-slate-900 selection:bg-orange-500 selection:text-white">
 
-<body class="bg-slate-50">
+<div id="scroll-progress"></div>
 
-<nav class="fixed top-0 left-0 w-full bg-slate-950/95 backdrop-blur z-50 border-b border-yellow-700/20">
+<!-- Unified Navigation -->
+<nav class="fixed top-0 left-0 w-full glass-nav z-50 border-b border-white/10">
     <div class="max-w-7xl mx-auto px-6">
         <div class="flex justify-between items-center h-20">
-            <div>
-                <h1 class="text-white font-bold text-lg tracking-wide cursor-pointer" onclick="window.scrollTo(0,0)">
-                    Western Music Education
-                </h1>
-                <p class="text-yellow-400 text-sm">
-                    Faculty of Fine and Applied Arts
-                </p>
+            <a href="index.html" class="flex items-center gap-3.5 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white shadow-lg shadow-orange-500/20 group-hover:scale-105 transition">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-white font-bold text-base sm:text-lg tracking-tight block leading-tight">
+                        Western Music Education
+                    </span>
+                    <span class="text-orange-400/90 text-xs font-medium tracking-wide block">
+                        Faculty of Fine and Applied Arts · RMUTT
+                    </span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium">
+                <a href="index.html" class="text-orange-400 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-orange-400 after:rounded-full">Home</a>
+                <a href="about.html" class="text-slate-300 hover:text-orange-400 transition">About Program</a>
+                <a href="curriculum.html" class="text-slate-300 hover:text-orange-400 transition">Curriculum</a>
+                <a href="faculty.html" class="text-slate-300 hover:text-orange-400 transition">Faculty</a>
+                <a href="news.html" class="text-slate-300 hover:text-orange-400 transition">News</a>
+                <a href="contact.html" class="bg-orange-500 hover:bg-orange-500 text-white font-semibold px-4 py-2 rounded-full transition shadow-md shadow-orange-500/20">Contact</a>
             </div>
+
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden text-white p-2 rounded-xl hover:bg-white/10 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden pb-5 pt-2 border-t border-white/10 space-y-1">
+            <a href="index.html" class="block px-4 py-2.5 rounded-xl bg-orange-400/15 text-orange-400 font-semibold">Home</a>
+            <a href="about.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">About Program</a>
+            <a href="curriculum.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">Curriculum</a>
+            <a href="faculty.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">Faculty</a>
+            <a href="news.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">News</a>
+            <a href="contact.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">Contact</a>
         </div>
     </div>
 </nav>
 
-<section class="hero-bg min-h-screen flex items-center">
-    <div class="max-w-7xl mx-auto px-6 pt-20">
-        <p class="uppercase tracking-[0.3em] text-yellow-400 mb-4 text-sm md:text-base font-semibold">
-            Faculty of Fine and Applied Arts
-        </p>
-        <h1 class="text-white text-5xl md:text-7xl font-bold leading-tight tracking-tight">
-            WESTERN MUSIC<br>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-200">EDUCATION</span>
-        </h1>
-        
-        <div class="mt-8 border-l-4 border-yellow-400 pl-6">
-            <p class="text-gray-100 text-xl font-medium">
-                Bachelor of Education Program in Western Music Education
-            </p>
-            <p class="text-gray-300 mt-2 text-lg">
-                หลักสูตรศึกษาศาสตรบัณฑิต สาขาวิชาดนตรีสากลศึกษา (4 ปี)
-            </p>
-            <p class="text-gray-400 mt-2 text-sm">
-                Rajamangala University of Technology Thanyaburi
-            </p>
-        </div>
+<!-- Hero Section -->
+<section class="hero-conservatory min-h-screen flex items-center relative overflow-hidden pt-24 pb-16">
+    <div class="absolute inset-0 music-staff-bg opacity-40 pointer-events-none"></div>
 
-        <div class="mt-12 flex flex-wrap items-center gap-3">
-            <a href="#about" class="bg-yellow-500 hover:bg-yellow-400 text-black px-8 py-3 rounded-full font-bold transition shadow-lg shadow-yellow-500/30">
-                Explore Program
-            </a>
-            
-            <div class="h-8 w-px bg-white/30 hidden sm:block mx-2"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10 w-full">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-8">
+                <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full glass-card-dark text-orange-300 text-xs sm:text-sm font-medium mb-7">
+                    <span class="flex items-end gap-0.5 h-3.5" aria-hidden="true">
+                        <span class="w-0.5 h-full bg-orange-400 rounded-full eq-bar"></span>
+                        <span class="w-0.5 h-full bg-orange-400 rounded-full eq-bar"></span>
+                        <span class="w-0.5 h-full bg-orange-400 rounded-full eq-bar"></span>
+                        <span class="w-0.5 h-full bg-orange-400 rounded-full eq-bar"></span>
+                    </span>
+                    <span class="tracking-widest uppercase">Faculty of Fine and Applied Arts · RMUTT</span>
+                </div>
 
-            <a href="about.html" class="bg-white/10 backdrop-blur-sm border border-white/20 text-white px-5 py-2.5 rounded-full hover:bg-white hover:text-black transition font-medium text-sm">About Program</a>
-            <a href="curriculum.html" class="bg-white/10 backdrop-blur-sm border border-white/20 text-white px-5 py-2.5 rounded-full hover:bg-white hover:text-black transition font-medium text-sm">Curriculum</a>
-            <a href="faculty.html" class="bg-white/10 backdrop-blur-sm border border-white/20 text-white px-5 py-2.5 rounded-full hover:bg-white hover:text-black transition font-medium text-sm">Faculty</a>
-            <a href="news.html" class="bg-white/10 backdrop-blur-sm border border-white/20 text-white px-5 py-2.5 rounded-full hover:bg-white hover:text-black transition font-medium text-sm">News</a>
-            <a href="contact.html" class="bg-white/10 backdrop-blur-sm border border-white/20 text-white px-5 py-2.5 rounded-full hover:bg-white hover:text-black transition font-medium text-sm">Contact</a>
-        </div>
-    </div>
-</section>
+                <h1 class="font-display text-white text-5xl sm:text-7xl lg:text-[5.5rem] font-bold leading-[0.95] tracking-tight">
+                    WESTERN MUSIC<br>
+                    <span class="italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-orange-300 via-amber-200 to-orange-500">
+                        EDUCATION
+                    </span>
+                </h1>
 
-<section id="about" class="py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="grid md:grid-cols-2 gap-16 items-center">
-            <div>
-                <h2 class="text-4xl font-bold text-slate-900 mb-2">
-                    About Program
-                </h2>
-                <h3 class="text-xl text-yellow-600 font-medium mb-8">เกี่ยวกับหลักสูตร</h3>
-                
-                <div class="space-y-6">
-                    <p class="text-gray-600 leading-relaxed text-lg">
-                        <strong class="text-slate-800">The Bachelor of Education Program in Western Music Education</strong> aims to cultivate graduates with profound musical expertise, pedagogical skills, and proficiency in music technology. We prepare our students to excel as music educators and professionals in related fields with utmost efficiency.
+                <div class="mt-8 border-l-2 border-orange-400/80 pl-6 space-y-1.5 max-w-2xl">
+                    <p class="text-slate-100 text-lg sm:text-xl font-semibold">
+                        Bachelor of Education Program in Western Music Education
                     </p>
-                    
-                    <p class="text-gray-500 leading-relaxed bg-slate-50 p-6 rounded-2xl border-l-4 border-slate-300">
-                        หลักสูตรศึกษาศาสตรบัณฑิต สาขาวิชาดนตรีสากลศึกษา มุ่งผลิตบัณฑิตที่มีความรู้และทักษะด้านดนตรี การจัดการเรียนรู้ และเทคโนโลยีดนตรี เพื่อให้สามารถประกอบวิชาชีพครูดนตรีและวิชาชีพที่เกี่ยวข้อง ได้อย่างมีประสิทธิภาพและตอบโจทย์โลกยุคใหม่
+                    <p class="font-thai text-orange-200/90 text-base sm:text-lg font-medium">
+                        หลักสูตรศึกษาศาสตรบัณฑิต สาขาวิชาดนตรีสากลศึกษา (4 ปี)
+                    </p>
+                    <p class="text-slate-400 text-sm">
+                        Rajamangala University of Technology Thanyaburi
                     </p>
                 </div>
 
-                <a href="about.html" class="inline-flex items-center gap-2 mt-8 text-slate-900 font-semibold hover:text-yellow-600 transition group">
-                    Read More Info 
-                    <span class="transform group-hover:translate-x-1 transition">→</span>
-                </a>
+                <div class="mt-10 flex flex-wrap items-center gap-3.5">
+                    <a href="about.html" class="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-400 hover:to-orange-500 text-white px-8 py-3.5 rounded-full font-bold transition shadow-xl shadow-orange-500/25 inline-flex items-center gap-2">
+                        <span>Explore Program</span>
+                        <span>→</span>
+                    </a>
+                    <a href="curriculum.html" class="glass-card-dark hover:bg-white/10 text-white px-7 py-3.5 rounded-full font-semibold transition inline-flex items-center gap-2">
+                        <span>Curriculum &amp; PLOs</span>
+                        <span>→</span>
+                    </a>
+                </div>
             </div>
 
-            <div class="relative">
-                <div class="absolute inset-0 bg-yellow-400 rounded-3xl transform translate-x-4 translate-y-4 -z-10"></div>
-                <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81" class="rounded-3xl shadow-xl w-full object-cover h-[500px]">
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="py-24">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center mb-16">
-            <h2 class="text-4xl font-bold text-slate-900 mb-3">Program Highlights</h2>
-            <p class="text-gray-500 text-lg">จุดเด่นของหลักสูตรดนตรีสากลศึกษา</p>
-        </div>
-
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:-translate-y-2 transition duration-300 border border-slate-100 flex flex-col items-center text-center lg:items-start lg:text-left">
-                <h3 class="font-bold text-xl text-slate-900 mb-1">Music Performance</h3>
-                <h4 class="text-sm font-medium text-yellow-600 mb-4">ทักษะการปฏิบัติเครื่องดนตรี</h4>
-                <p class="text-gray-500 text-sm mb-3">
-                    Develop exceptional skills in solo performance, musical ensembles, and professional stage performance.
-                </p>
-                <p class="text-gray-400 text-xs border-t pt-3 w-full">
-                    พัฒนาทักษะการบรรเลงเดี่ยว การรวมวงดนตรี และบุคลิกภาพการแสดงบนเวทีอย่างมืออาชีพ
-                </p>
-            </div>
-
-            <div class="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:-translate-y-2 transition duration-300 border border-slate-100 flex flex-col items-center text-center lg:items-start lg:text-left">
-                <h3 class="font-bold text-xl text-slate-900 mb-1">Music Education</h3>
-                <h4 class="text-sm font-medium text-blue-600 mb-4">ศาสตร์การสอนดนตรี</h4>
-                <p class="text-gray-500 text-sm mb-3">
-                    Master modern pedagogy, learning management, and effective teaching methodologies in music.
-                </p>
-                <p class="text-gray-400 text-xs border-t pt-3 w-full">
-                    เจาะลึกศาสตร์การสอนดนตรี จิตวิทยา และการจัดการเรียนรู้เพื่อเตรียมพร้อมสู่การเป็นครูยุคใหม่
-                </p>
-            </div>
-
-            <div class="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:-translate-y-2 transition duration-300 border border-slate-100 flex flex-col items-center text-center lg:items-start lg:text-left">
-                <h3 class="font-bold text-xl text-slate-900 mb-1">Music Technology</h3>
-                <h4 class="text-sm font-medium text-purple-600 mb-4">เทคโนโลยีดนตรี</h4>
-                <p class="text-gray-500 text-sm mb-3">
-                    Equip with practical skills in music production, sound recording, and digital media creation.
-                </p>
-                <p class="text-gray-400 text-xs border-t pt-3 w-full">
-                    เรียนรู้การประยุกต์ใช้เทคโนโลยีดนตรี โปรแกรมทำเพลง การบันทึกเสียง และสื่อดิจิทัลแบบครบวงจร
-                </p>
-            </div>
-
-            <div class="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:-translate-y-2 transition duration-300 border border-slate-100 flex flex-col items-center text-center lg:items-start lg:text-left">
-                <h3 class="font-bold text-xl text-slate-900 mb-1">Professional Exp.</h3>
-                <h4 class="text-sm font-medium text-emerald-600 mb-4">ประสบการณ์วิชาชีพ</h4>
-                <p class="text-gray-500 text-sm mb-3">
-                    Gain hands-on teaching experience through intensive professional internship programs.
-                </p>
-                <p class="text-gray-400 text-xs border-t pt-3 w-full">
-                    สร้างเสริมประสบการณ์ตรงผ่านการฝึกปฏิบัติวิชาชีพและการฝึกสอนในสถานศึกษาจริง
-                </p>
+            <!-- Quick Conservatory Stats Card -->
+            <div class="lg:col-span-4">
+                <div class="glass-card-dark rounded-3xl p-7 text-white space-y-6 shadow-2xl">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                        <span class="text-xs uppercase tracking-[0.2em] text-orange-400 font-semibold">Program Snapshot</span>
+                        <span class="font-mono-code text-xs text-slate-400">B.Ed. 4 YRS</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+                            <div class="font-display text-4xl font-bold text-orange-400">4</div>
+                            <div class="text-xs text-slate-300 mt-1">Years Degree</div>
+                            <div class="text-[11px] text-slate-400">หลักสูตร 4 ปี</div>
+                        </div>
+                        <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+                            <div class="font-display text-4xl font-bold text-orange-400">7</div>
+                            <div class="text-xs text-slate-300 mt-1">Core PLOs</div>
+                            <div class="text-[11px] text-slate-400">ผลลัพธ์การเรียนรู้</div>
+                        </div>
+                    </div>
+                    <div class="space-y-2.5 text-sm text-slate-300">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
+                            <span>ทักษะการปฏิบัติเครื่องดนตรีสากล</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
+                            <span>ศาสตร์การสอนและจิตวิทยาครู</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
+                            <span>เทคโนโลยีดนตรีและงานสตูดิโอ</span>
+                        </div>
+                    </div>
+                    <a href="about.html" class="block text-center w-full py-3 rounded-xl bg-white/10 hover:bg-orange-500 hover:text-white text-sm font-semibold transition">
+                        ดูรายละเอียดหลักสูตรทั้งหมด
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<section class="py-24 bg-white">
+<!-- News & Activities Preview -->
+<section id="news" class="py-24 bg-[#F8FAFC]">
     <div class="max-w-7xl mx-auto px-6">
-        <div class="flex flex-col sm:flex-row justify-between items-center mb-12 gap-4">
-            <h2 class="text-4xl font-bold text-slate-900">
-                News & Activities
-            </h2>
-            <a href="news.html" class="text-slate-900 font-semibold hover:text-yellow-600 transition flex items-center gap-2">
-                View All News <span>→</span>
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-4 reveal">
+            <div>
+                <span class="text-xs uppercase tracking-[0.25em] text-orange-600 font-bold">Latest Updates</span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-slate-900 mt-2">
+                    News &amp; Activities
+                </h2>
+            </div>
+            <a href="news.html" class="text-slate-900 font-semibold hover:text-orange-600 transition inline-flex items-center gap-2 group">
+                <span>View All News</span>
+                <span class="transform group-hover:translate-x-1 transition">→</span>
             </a>
         </div>
 
         <div class="grid md:grid-cols-3 gap-8">
-            <div class="group cursor-pointer">
-                <div class="w-full h-48 bg-slate-100 rounded-2xl mb-4 overflow-hidden">
-                    <div class="w-full h-full bg-slate-200 group-hover:scale-105 transition duration-500"></div>
+            <a href="news.html" class="reveal group block bg-white rounded-3xl p-4 border border-slate-200/70 shadow-[0_8px_30px_rgb(15,23,42,0.04)] hover:shadow-xl transition duration-300">
+                <div class="w-full h-52 rounded-2xl mb-5 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=800&q=80" alt="การรับสมัครนักศึกษาใหม่" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <span class="absolute top-3 left-3 bg-[#06132A]/85 backdrop-blur text-orange-400 text-xs font-semibold px-3 py-1 rounded-full">Announcement</span>
                 </div>
-                <p class="text-yellow-600 text-sm font-medium mb-2">Announcement</p>
-                <h3 class="font-bold text-lg text-slate-900 mb-2 group-hover:text-yellow-600 transition">
-                    Kick Off Concert 2026 
-                </h3>
-                <p class="text-gray-500 text-sm line-clamp-2">
-                    Kick Off Concert นักศึกษาชั้นปีที่ 1 วันที่ 7 สิงหาคม 2569 (ห้องประชุมชั้น 5 ตึกนาฏศิลป์และดุริยางค์)  งานแสดงดนตรีครั้งแรกของนักศึกษาชั้นปีที่ 1 เพื่อเปิดเวทีและสร้างประสบการณ์การแสดงจริง
-            ถือเป็นกิจกรรมสำคัญในการต้อนรับนักศึกษาเข้าสู่หลักสูตรดนตรีสากลศึกษา
-                </p>
-            </div>
+                <div class="px-2 pb-2">
+                    <h3 class="font-bold text-lg text-slate-900 mb-2 group-hover:text-orange-600 transition">
+                        ข่าวสารการรับสมัครนักศึกษาใหม่
+                    </h3>
+                    <p class="text-slate-500 text-sm line-clamp-2 leading-relaxed">
+                        รายละเอียดข่าวสารและกิจกรรมต่างๆ ที่เกี่ยวข้องกับการรับสมัครนักศึกษาใหม่ประจำปีการศึกษา
+                    </p>
+                </div>
+            </a>
 
-            <div class="group cursor-pointer">
-                <div class="w-full h-48 bg-slate-100 rounded-2xl mb-4 overflow-hidden">
-                    <div class="w-full h-full bg-slate-200 group-hover:scale-105 transition duration-500"></div>
+            <a href="news.html" class="reveal group block bg-white rounded-3xl p-4 border border-slate-200/70 shadow-[0_8px_30px_rgb(15,23,42,0.04)] hover:shadow-xl transition duration-300">
+                <div class="w-full h-52 rounded-2xl mb-5 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=800&q=80" alt="คอนเสิร์ตประจำปี" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <span class="absolute top-3 left-3 bg-[#06132A]/85 backdrop-blur text-orange-400 text-xs font-semibold px-3 py-1 rounded-full">Activity</span>
                 </div>
-                <p class="text-yellow-600 text-sm font-medium mb-2">Activity</p>
-                <h3 class="font-bold text-lg text-slate-900 mb-2 group-hover:text-yellow-600 transition">
-                    คอนเสิร์ตประจำปีของสาขาวิชา
-                </h3>
-                <p class="text-gray-500 text-sm line-clamp-2">
-                    ขอเชิญร่วมชมการแสดงความสามารถทางดนตรีของนักศึกษาในโครงการคอนเสิร์ตประจำปี
-                </p>
-            </div>
+                <div class="px-2 pb-2">
+                    <h3 class="font-bold text-lg text-slate-900 mb-2 group-hover:text-orange-600 transition">
+                        คอนเสิร์ตประจำปีของสาขาวิชา
+                    </h3>
+                    <p class="text-slate-500 text-sm line-clamp-2 leading-relaxed">
+                        ขอเชิญร่วมชมการแสดงความสามารถทางดนตรีของนักศึกษาในโครงการคอนเสิร์ตประจำปี
+                    </p>
+                </div>
+            </a>
 
-            <div class="group cursor-pointer">
-                <div class="w-full h-48 bg-slate-100 rounded-2xl mb-4 overflow-hidden">
-                    <div class="w-full h-full bg-slate-200 group-hover:scale-105 transition duration-500"></div>
+            <a href="news.html" class="reveal group block bg-white rounded-3xl p-4 border border-slate-200/70 shadow-[0_8px_30px_rgb(15,23,42,0.04)] hover:shadow-xl transition duration-300">
+                <div class="w-full h-52 rounded-2xl mb-5 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80" alt="โครงการอบรมเชิงปฏิบัติการ" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <span class="absolute top-3 left-3 bg-[#06132A]/85 backdrop-blur text-orange-400 text-xs font-semibold px-3 py-1 rounded-full">Academic</span>
                 </div>
-                <p class="text-yellow-600 text-sm font-medium mb-2">Academic</p>
-                <h3 class="font-bold text-lg text-slate-900 mb-2 group-hover:text-yellow-600 transition">
-                    โครงการอบรมเชิงปฏิบัติการทางดนตรี
-                </h3>
-                <p class="text-gray-500 text-sm line-clamp-2">
-                    กิจกรรมพัฒนาศักยภาพนักศึกษาด้านการสอนและการจัดการเรียนรู้ทางดนตรี
-                </p>
-            </div>
+                <div class="px-2 pb-2">
+                    <h3 class="font-bold text-lg text-slate-900 mb-2 group-hover:text-orange-600 transition">
+                        โครงการอบรมเชิงปฏิบัติการทางดนตรี
+                    </h3>
+                    <p class="text-slate-500 text-sm line-clamp-2 leading-relaxed">
+                        กิจกรรมพัฒนาศักยภาพนักศึกษาด้านการสอนและการจัดการเรียนรู้ทางดนตรี
+                    </p>
+                </div>
+            </a>
         </div>
     </div>
 </section>
 
-<footer class="bg-slate-950 text-white py-16 border-t border-white/10">
+<!-- Unified Footer -->
+<footer class="bg-[#06132A] text-white py-16 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-6">
-        <div class="grid md:grid-cols-2 gap-8 items-center">
-            <div>
-                <h3 class="text-3xl font-bold mb-2 text-white">
+        <div class="grid md:grid-cols-12 gap-10 items-start">
+            <div class="md:col-span-6">
+                <h3 class="font-display text-3xl font-bold text-white">
                     Western Music Education
                 </h3>
-                <p class="text-yellow-400 font-medium mb-4">
+                <p class="text-orange-400 font-medium mt-1 mb-4 text-sm">
                     Faculty of Fine and Applied Arts
                 </p>
-                <p class="text-gray-400 text-sm">
+                <p class="text-slate-400 text-sm leading-relaxed">
                     Rajamangala University of Technology Thanyaburi (RMUTT)<br>
                     39 Moo 1, Klong 6, Khlong Luang, Pathum Thani 12110
                 </p>
             </div>
-            <div class="md:text-right">
-                <div class="flex gap-4 md:justify-end mb-4">
-                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-yellow-500 hover:text-black transition cursor-pointer">FB</div>
-                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-yellow-500 hover:text-black transition cursor-pointer">IG</div>
-                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-yellow-500 hover:text-black transition cursor-pointer">YT</div>
+            <div class="md:col-span-3 space-y-2.5 text-sm">
+                <p class="text-xs uppercase tracking-widest text-slate-500 font-semibold mb-3">Navigation</p>
+                <a href="index.html" class="block text-slate-300 hover:text-orange-400 transition">Home</a>
+                <a href="about.html" class="block text-slate-300 hover:text-orange-400 transition">About Program</a>
+                <a href="curriculum.html" class="block text-slate-300 hover:text-orange-400 transition">Curriculum</a>
+                <a href="faculty.html" class="block text-slate-300 hover:text-orange-400 transition">Faculty</a>
+                <a href="news.html" class="block text-slate-300 hover:text-orange-400 transition">News</a>
+                <a href="contact.html" class="block text-slate-300 hover:text-orange-400 transition">Contact</a>
+            </div>
+            <div class="md:col-span-3 md:text-right">
+                <p class="text-xs uppercase tracking-widest text-slate-500 font-semibold mb-3">Connect</p>
+                <div class="flex gap-3 md:justify-end mb-5">
+                    <a href="contact.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold hover:bg-orange-500 hover:text-white transition">FB</a>
+                    <a href="contact.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold hover:bg-orange-500 hover:text-white transition">IG</a>
+                    <a href="contact.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold hover:bg-orange-500 hover:text-white transition">YT</a>
                 </div>
-                <p class="text-gray-500 text-sm">© 2026 Western Music Education RMUTT. All rights reserved.</p>
+                <p class="text-slate-500 text-xs">© 2026 Western Music Education RMUTT. All rights reserved.</p>
             </div>
         </div>
     </div>
 </footer>
 
-</body>
-</html>
-
-<footer class="bg-slate-950 text-white py-16 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="grid md:grid-cols-2 gap-8 items-center">
-            <div>
-                <h3 class="text-3xl font-bold mb-2 text-white">
-                    Western Music Education
-                </h3>
-                <p class="text-yellow-400 font-medium mb-4">
-                    Faculty of Fine and Applied Arts
-                </p>
-                <p class="text-gray-400 text-sm">
-                    Rajamangala University of Technology Thanyaburi (RMUTT)<br>
-                    39 Moo 1, Klong 6, Khlong Luang, Pathum Thani 12110
-                </p>
-            </div>
-            <div class="md:text-right">
-                <div class="flex gap-4 md:justify-end mb-4">
-                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-yellow-500 hover:text-black transition cursor-pointer">FB</div>
-                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-yellow-500 hover:text-black transition cursor-pointer">IG</div>
-                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-yellow-500 hover:text-black transition cursor-pointer">YT</div>
-                </div>
-                <p class="text-gray-500 text-sm">© 2026 Western Music Education RMUTT. All rights reserved.</p>
-            </div>
-        </div>
-    </div>
-</footer>
-
+<script src="assets/js/site.js"></script>
 </body>
 </html>

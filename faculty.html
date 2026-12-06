@@ -3,157 +3,171 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Faculty - Western Music Education</title>
-
+    <title>Faculty — Western Music Education</title>
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        body {
-            font-family: 'Prompt', sans-serif;
-        }
-
-        .hero-bg {
-            background:
-            linear-gradient(rgba(5,15,35,.9),rgba(5,15,35,.9)),
-            url('https://images.unsplash.com/photo-1511379938547-c1f69419868d');
-            background-size: cover;
-            background-position: center;
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/theme.css">
 </head>
+<body class="bg-[#F8FAFC] text-slate-900 selection:bg-orange-500 selection:text-white">
 
-<body class="bg-slate-50">
+<div id="scroll-progress"></div>
 
-<nav class="fixed top-0 left-0 w-full bg-slate-950/95 backdrop-blur z-50 border-b border-yellow-700/20">
+<!-- Unified Navigation -->
+<nav class="fixed top-0 left-0 w-full glass-nav z-50 border-b border-white/10">
     <div class="max-w-7xl mx-auto px-6">
         <div class="flex justify-between items-center h-20">
-            <div>
-                <h1 class="text-white font-bold text-lg tracking-wide cursor-pointer" onclick="window.location.href='index.html'">
-                    Western Music Education
-                </h1>
-                <p class="text-yellow-400 text-sm">
-                    Faculty of Fine and Applied Arts
-                </p>
+            <a href="index.html" class="flex items-center gap-3.5 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white shadow-lg shadow-orange-500/20 group-hover:scale-105 transition">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-white font-bold text-base sm:text-lg tracking-tight block leading-tight">
+                        Western Music Education
+                    </span>
+                    <span class="text-orange-400/90 text-xs font-medium tracking-wide block">
+                        Faculty of Fine and Applied Arts · RMUTT
+                    </span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium">
+                <a href="index.html" class="text-slate-300 hover:text-orange-400 transition">Home</a>
+                <a href="about.html" class="text-slate-300 hover:text-orange-400 transition">About Program</a>
+                <a href="curriculum.html" class="text-slate-300 hover:text-orange-400 transition">Curriculum</a>
+                <a href="faculty.html" class="text-orange-400 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-orange-400 after:rounded-full">Faculty</a>
+                <a href="news.html" class="text-slate-300 hover:text-orange-400 transition">News</a>
+                <a href="contact.html" class="bg-orange-500 hover:bg-orange-500 text-white font-semibold px-4 py-2 rounded-full transition shadow-md shadow-orange-500/20">Contact</a>
             </div>
-            
-            <div class="hidden md:flex gap-8 text-white text-sm font-medium">
-                <a href="index.html" class="hover:text-yellow-400 transition">Home</a>
-                <a href="about.html" class="hover:text-yellow-400 transition">About Program</a>
-                <a href="curriculum.html" class="hover:text-yellow-400 transition">Curriculum</a>
-                <a href="faculty.html" class="text-yellow-400">Faculty</a>
-                <a href="news.html" class="hover:text-yellow-400 transition">News</a>
-                <a href="contact.html" class="hover:text-yellow-400 transition">Contact</a>
-            </div>
+
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden text-white p-2 rounded-xl hover:bg-white/10 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden pb-5 pt-2 border-t border-white/10 space-y-1">
+            <a href="index.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">Home</a>
+            <a href="about.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">About Program</a>
+            <a href="curriculum.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">Curriculum</a>
+            <a href="faculty.html" class="block px-4 py-2.5 rounded-xl bg-orange-400/15 text-orange-400 font-semibold">Faculty</a>
+            <a href="news.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">News</a>
+            <a href="contact.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">Contact</a>
         </div>
     </div>
 </nav>
 
-<section class="hero-bg pt-32 pb-20">
-    <div class="max-w-7xl mx-auto px-6 text-center">
-        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Faculty Members</h1>
-        <p class="text-yellow-400 text-lg">คณาจารย์ประจำหลักสูตรดนตรีสากลศึกษา</p>
-    </div>
-</section>
-
-<section class="bg-slate-950 text-white py-24 relative overflow-hidden">
-    <div class="absolute top-0 right-0 w-96 h-96 bg-yellow-600/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
-    <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3"></div>
-
+<!-- Page Hero -->
+<section class="hero-conservatory pt-36 pb-24 text-white relative overflow-hidden">
+    <div class="absolute inset-0 music-staff-bg opacity-35 pointer-events-none"></div>
     <div class="max-w-7xl mx-auto px-6 relative z-10">
-        
-        <div class="text-center mb-16">
-            <p class="text-yellow-400 font-medium tracking-wider mb-2 uppercase text-sm">Our Team</p>
-            <h2 class="text-3xl md:text-4xl font-bold text-white">บุคลากรและคณาจารย์</h2>
+        <span class="text-xs uppercase tracking-[0.3em] text-orange-400 font-semibold block mb-4">
+            Western Music Education · RMUTT
+        </span>
+        <h1 class="font-display text-5xl sm:text-7xl font-bold leading-[0.95] tracking-tight">
+            FACULTY <span class="italic font-semibold text-orange-300">MEMBERS</span>
+        </h1>
+        <p class="mt-4 font-thai text-slate-300 text-lg">
+            คณาจารย์ประจำหลักสูตรดนตรีสากลศึกษา
+        </p>
+    </div>
+</section>
+
+<!-- Faculty Grid -->
+<section class="py-20 bg-[#F8FAFC] relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="mb-12 reveal">
+            <span class="text-xs uppercase tracking-[0.25em] text-orange-600 font-bold">Our Team</span>
+            <h2 class="font-display text-4xl sm:text-5xl font-bold text-slate-900 mt-2">
+                บุคลากรและคณาจารย์
+            </h2>
+            <p class="text-slate-500 mt-1">คณาจารย์ผู้ทรงคุณวุฒิประจำสาขาวิชาดนตรีสากลศึกษา</p>
         </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            
-            <div class="group relative overflow-hidden rounded-[1.5rem] aspect-[10/13] max-w-sm mx-auto w-full md:max-w-none cursor-pointer lg:row-span-2 lg:aspect-auto">
+            <!-- Program Chair Spotlight -->
+            <div class="reveal group relative overflow-hidden rounded-3xl aspect-[4/5] lg:row-span-2 lg:aspect-auto border border-orange-500/40 shadow-xl bg-slate-900">
                 <img src="assets/faculty/teacher1.jpg" alt="อ.ดร.อนันท์พร เอี่ยมชาญบรรจง" class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent opacity-90 transition duration-500 group-hover:opacity-100"></div>
-                <div class="absolute bottom-0 left-0 p-8 w-full transform transition duration-500 group-hover:-translate-y-2">
-                    <div class="inline-block bg-yellow-500 text-black text-xs font-bold px-3 py-1 rounded-full mb-3 shadow-lg">
-                        ประธานหลักสูตร (Program Chair)
-                    </div>
-                    <h3 class="text-white font-bold text-xl mb-1">อ.ดร.อนันท์พร เอี่ยมชาญบรรจง</h3>
-                    <p class="text-gray-300 font-light opacity-0 group-hover:opacity-100 transition duration-500 translate-y-4 group-hover:translate-y-0 text-sm">
-                        Dr. Ananporn Iamchanbanjong
-                    </p>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#06132A] via-[#06132A]/35 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-8 w-full">
+                    <span class="inline-block bg-orange-500 text-white text-xs font-bold px-3.5 py-1 rounded-full mb-3 shadow-lg">
+                        ประธานหลักสูตร · Program Chair
+                    </span>
+                    <h3 class="text-white font-bold text-2xl mb-1">อ.ดร.อนันท์พร เอี่ยมชาญบรรจง</h3>
+                    <p class="text-slate-300 text-sm font-medium">Dr. Ananporn Iamchanbanjong</p>
                 </div>
             </div>
 
-            <div class="group relative overflow-hidden rounded-[1.5rem] aspect-[5/6] max-w-sm mx-auto w-full md:max-w-none cursor-pointer">
-                <img src="assets/faculty/teacher2.jfif" alt="ผศ.ดร.ถาวรดา จันทนะสุตร" class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/20 to-transparent opacity-80 transition duration-500 group-hover:opacity-100"></div>
-                <div class="absolute bottom-0 left-0 p-6 w-full transform transition duration-500 group-hover:-translate-y-2">
-                    <p class="text-yellow-400 text-xs font-semibold mb-1 tracking-wider uppercase">อาจารย์ประจำหลักสูตร</p>
-                    <h3 class="text-white font-bold text-lg mb-1">ผศ.ดร.ถาวรดา จันทนะสุตร</h3>
-                    <p class="text-gray-300 text-xs font-light opacity-0 group-hover:opacity-100 transition duration-500 translate-y-2 group-hover:translate-y-0">
-                        Asst. Prof. Dr. Thawarada Chantanasutr
-                    </p>
+            <!-- Faculty Member 2 -->
+            <div class="reveal group relative overflow-hidden rounded-3xl aspect-[4/5] border border-slate-200/80 shadow-[0_8px_30px_rgb(15,23,42,0.08)] bg-slate-900">
+                <img src="assets/faculty/teacher2.jpg" alt="ผศ.ดร.ถาวรดา จันทนะสุตร" class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#06132A] via-[#06132A]/25 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-6 w-full">
+                    <p class="text-orange-400 text-xs font-semibold mb-1 tracking-wider uppercase">อาจารย์ประจำหลักสูตร</p>
+                    <h3 class="text-white font-bold text-xl mb-0.5">ผศ.ดร.ถาวรดา จันทนะสุตร</h3>
+                    <p class="text-slate-300 text-xs">Asst. Prof. Dr. Thawarada Chantanasutr</p>
                 </div>
             </div>
 
-            <div class="group relative overflow-hidden rounded-[1.5rem] aspect-[5/6] max-w-sm mx-auto w-full md:max-w-none cursor-pointer">
+            <!-- Faculty Member 3 -->
+            <div class="reveal group relative overflow-hidden rounded-3xl aspect-[4/5] border border-slate-200/80 shadow-[0_8px_30px_rgb(15,23,42,0.08)] bg-slate-900">
                 <img src="assets/faculty/teacher3.jpg" alt="อ.ดร.เอกพล เหมือนแย้ม" class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/20 to-transparent opacity-80 transition duration-500 group-hover:opacity-100"></div>
-                <div class="absolute bottom-0 left-0 p-6 w-full transform transition duration-500 group-hover:-translate-y-2">
-                    <p class="text-yellow-400 text-xs font-semibold mb-1 tracking-wider uppercase">อาจารย์ประจำหลักสูตร</p>
-                    <h3 class="text-white font-bold text-lg mb-1">อ.ดร.เอกพล เหมือนแย้ม</h3>
-                    <p class="text-gray-300 text-xs font-light opacity-0 group-hover:opacity-100 transition duration-500 translate-y-2 group-hover:translate-y-0">
-                        Dr. Ekkapol Muanyam
-                    </p>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#06132A] via-[#06132A]/25 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-6 w-full">
+                    <p class="text-orange-400 text-xs font-semibold mb-1 tracking-wider uppercase">อาจารย์ประจำหลักสูตร</p>
+                    <h3 class="text-white font-bold text-xl mb-0.5">อ.ดร.เอกพล เหมือนแย้ม</h3>
+                    <p class="text-slate-300 text-xs">Dr. Ekkapol Muanyam</p>
                 </div>
             </div>
 
-            <div class="group relative overflow-hidden rounded-[1.5rem] aspect-[5/6] max-w-sm mx-auto w-full md:max-w-none cursor-pointer">
+            <!-- Faculty Member 4 -->
+            <div class="reveal group relative overflow-hidden rounded-3xl aspect-[4/5] border border-slate-200/80 shadow-[0_8px_30px_rgb(15,23,42,0.08)] bg-slate-900">
                 <img src="assets/faculty/teacher4.jpg" alt="อ.ยุทธศักดิ์ พลายภู่" class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/20 to-transparent opacity-80 transition duration-500 group-hover:opacity-100"></div>
-                <div class="absolute bottom-0 left-0 p-6 w-full transform transition duration-500 group-hover:-translate-y-2">
-                    <p class="text-yellow-400 text-xs font-semibold mb-1 tracking-wider uppercase">อาจารย์ประจำหลักสูตร</p>
-                    <h3 class="text-white font-bold text-lg mb-1">อ.ยุทธศักดิ์ พลายภู่</h3>
-                    <p class="text-gray-300 text-xs font-light opacity-0 group-hover:opacity-100 transition duration-500 translate-y-2 group-hover:translate-y-0">
-                        Mr. Yuttasak Plaipoo
-                    </p>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#06132A] via-[#06132A]/25 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-6 w-full">
+                    <p class="text-orange-400 text-xs font-semibold mb-1 tracking-wider uppercase">อาจารย์ประจำหลักสูตร</p>
+                    <h3 class="text-white font-bold text-xl mb-0.5">อ.ยุทธศักดิ์ พลายภู่</h3>
+                    <p class="text-slate-300 text-xs">Mr. Yuttasak Plaipoo</p>
                 </div>
             </div>
 
-            <div class="group relative overflow-hidden rounded-[1.5rem] aspect-[5/6] max-w-sm mx-auto w-full md:max-w-none cursor-pointer">
+            <!-- Faculty Member 5 -->
+            <div class="reveal group relative overflow-hidden rounded-3xl aspect-[4/5] border border-slate-200/80 shadow-[0_8px_30px_rgb(15,23,42,0.08)] bg-slate-900">
                 <img src="assets/faculty/teacher5.jpg" alt="อ.รัฐเขตต์ ช่วยสมบูรณ์" class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/20 to-transparent opacity-80 transition duration-500 group-hover:opacity-100"></div>
-                <div class="absolute bottom-0 left-0 p-6 w-full transform transition duration-500 group-hover:-translate-y-2">
-                    <p class="text-yellow-400 text-xs font-semibold mb-1 tracking-wider uppercase">อาจารย์ประจำหลักสูตร</p>
-                    <h3 class="text-white font-bold text-lg mb-1">อ.รัฐเขตต์ ช่วยสมบูรณ์</h3>
-                    <p class="text-gray-300 text-xs font-light opacity-0 group-hover:opacity-100 transition duration-500 translate-y-2 group-hover:translate-y-0">
-                        Mr. Rattakhet Chuaysomboon
-                    </p>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#06132A] via-[#06132A]/25 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-6 w-full">
+                    <p class="text-orange-400 text-xs font-semibold mb-1 tracking-wider uppercase">อาจารย์ประจำหลักสูตร</p>
+                    <h3 class="text-white font-bold text-xl mb-0.5">อ.รัฐเขตต์ ช่วยสมบูรณ์</h3>
+                    <p class="text-slate-300 text-xs">Mr. Rattakhet Chuaysomboon</p>
                 </div>
             </div>
 
-            <div class="group relative overflow-hidden rounded-[1.5rem] aspect-[5/6] max-w-sm mx-auto w-full md:max-w-none cursor-pointer">
-                <img src="assets/faculty/teacher6.jpg" alt="อาจารย์ประจำหลักสูตร" class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/20 to-transparent opacity-80 transition duration-500 group-hover:opacity-100"></div>
-                <div class="absolute bottom-0 left-0 p-6 w-full transform transition duration-500 group-hover:-translate-y-2">
-                    <p class="text-yellow-400 text-xs font-semibold mb-1 tracking-wider uppercase">อาจารย์ประจำหลักสูตร</p>
-                    <h3 class="text-white font-bold text-lg mb-1">อ.ฐณวัฒน์ เอื้อพูนผล</h3>
-                    <p class="text-gray-300 text-xs font-light opacity-0 group-hover:opacity-100 transition duration-500 translate-y-2 group-hover:translate-y-0">
-                        Faculty Member Name
-                    </p>
+            <!-- Faculty Member 6 (with graceful fallback if image not yet uploaded) -->
+            <div class="reveal group relative overflow-hidden rounded-3xl aspect-[4/5] border border-slate-200/80 shadow-[0_8px_30px_rgb(15,23,42,0.08)] bg-slate-900 bg-gradient-to-br from-slate-900 to-slate-950">
+                <img src="assets/faculty/teacher6.jpg" alt="อ.ฐณวัฒน์ เอื้อพูนผล" class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                <div class="hidden absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#0A1D3D] to-[#06132A] music-staff-bg">
+                    <div class="w-20 h-20 rounded-full bg-orange-400/10 border border-orange-400/30 flex items-center justify-center text-orange-400 font-display text-3xl font-bold">ฐ</div>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#06132A] via-[#06132A]/25 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-6 w-full">
+                    <p class="text-orange-400 text-xs font-semibold mb-1 tracking-wider uppercase">อาจารย์ประจำหลักสูตร</p>
+                    <h3 class="text-white font-bold text-xl mb-0.5">อ.ฐณวัฒน์ เอื้อพูนผล</h3>
+                    <p class="text-slate-300 text-xs">Mr. Thanawat Uapoonpol</p>
                 </div>
             </div>
 
-            <div class="group relative overflow-hidden rounded-[1.5rem] aspect-[5/6] max-w-sm mx-auto w-full md:max-w-none cursor-pointer">
-                <img src="assets/faculty/teacher7.jpg" alt="อาจารย์ประจำหลักสูตร" class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/20 to-transparent opacity-80 transition duration-500 group-hover:opacity-100"></div>
-                <div class="absolute bottom-0 left-0 p-6 w-full transform transition duration-500 group-hover:-translate-y-2">
-                    <p class="text-yellow-400 text-xs font-semibold mb-1 tracking-wider uppercase">อาจารย์ประจำหลักสูตร</p>
-                    <h3 class="text-white font-bold text-lg mb-1">อ.สิทธิชัย ศรีพนมวรรณ์</h3>
-                    <p class="text-gray-300 text-xs font-light opacity-0 group-hover:opacity-100 transition duration-500 translate-y-2 group-hover:translate-y-0">
-                        Faculty Member Name
-                    </p>
+            <!-- Faculty Member 7 (with graceful fallback if image not yet uploaded) -->
+            <div class="reveal group relative overflow-hidden rounded-3xl aspect-[4/5] border border-slate-200/80 shadow-[0_8px_30px_rgb(15,23,42,0.08)] bg-slate-900 bg-gradient-to-br from-slate-900 to-slate-950">
+                <img src="assets/faculty/teacher7.jpg" alt="อ.สิทธิชัย ศรีพนมวรรณ์" class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                <div class="hidden absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#0A1D3D] to-[#06132A] music-staff-bg">
+                    <div class="w-20 h-20 rounded-full bg-orange-400/10 border border-orange-400/30 flex items-center justify-center text-orange-400 font-display text-3xl font-bold">ส</div>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#06132A] via-[#06132A]/25 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-6 w-full">
+                    <p class="text-orange-400 text-xs font-semibold mb-1 tracking-wider uppercase">อาจารย์ประจำหลักสูตร</p>
+                    <h3 class="text-white font-bold text-xl mb-0.5">อ.สิทธิชัย ศรีพนมวรรณ์</h3>
+                    <p class="text-slate-300 text-xs">Mr. Sitthichai Sripanomwan</p>
                 </div>
             </div>
 
@@ -161,32 +175,40 @@
     </div>
 </section>
 
-<footer class="bg-slate-950 text-white py-16 border-t border-white/10">
+<!-- Unified Footer -->
+<footer class="bg-[#06132A] text-white py-16 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-6">
-        <div class="grid md:grid-cols-2 gap-8 items-center">
-            <div>
-                <h3 class="text-3xl font-bold mb-2 text-white">
-                    Western Music Education
-                </h3>
-                <p class="text-yellow-400 font-medium mb-4">
-                    Faculty of Fine and Applied Arts
-                </p>
-                <p class="text-gray-400 text-sm">
+        <div class="grid md:grid-cols-12 gap-10 items-start">
+            <div class="md:col-span-6">
+                <h3 class="font-display text-3xl font-bold text-white">Western Music Education</h3>
+                <p class="text-orange-400 font-medium mt-1 mb-4 text-sm">Faculty of Fine and Applied Arts</p>
+                <p class="text-slate-400 text-sm leading-relaxed">
                     Rajamangala University of Technology Thanyaburi (RMUTT)<br>
                     39 Moo 1, Klong 6, Khlong Luang, Pathum Thani 12110
                 </p>
             </div>
-            <div class="md:text-right">
-                <div class="flex gap-4 md:justify-end mb-4">
-                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-yellow-500 hover:text-black transition cursor-pointer">FB</div>
-                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-yellow-500 hover:text-black transition cursor-pointer">IG</div>
-                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-yellow-500 hover:text-black transition cursor-pointer">YT</div>
+            <div class="md:col-span-3 space-y-2.5 text-sm">
+                <p class="text-xs uppercase tracking-widest text-slate-500 font-semibold mb-3">Navigation</p>
+                <a href="index.html" class="block text-slate-300 hover:text-orange-400 transition">Home</a>
+                <a href="about.html" class="block text-slate-300 hover:text-orange-400 transition">About Program</a>
+                <a href="curriculum.html" class="block text-slate-300 hover:text-orange-400 transition">Curriculum</a>
+                <a href="faculty.html" class="block text-slate-300 hover:text-orange-400 transition">Faculty</a>
+                <a href="news.html" class="block text-slate-300 hover:text-orange-400 transition">News</a>
+                <a href="contact.html" class="block text-slate-300 hover:text-orange-400 transition">Contact</a>
+            </div>
+            <div class="md:col-span-3 md:text-right">
+                <p class="text-xs uppercase tracking-widest text-slate-500 font-semibold mb-3">Connect</p>
+                <div class="flex gap-3 md:justify-end mb-5">
+                    <a href="contact.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold hover:bg-orange-500 hover:text-white transition">FB</a>
+                    <a href="contact.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold hover:bg-orange-500 hover:text-white transition">IG</a>
+                    <a href="contact.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold hover:bg-orange-500 hover:text-white transition">YT</a>
                 </div>
-                <p class="text-gray-500 text-sm">© 2026 Western Music Education RMUTT. All rights reserved.</p>
+                <p class="text-slate-500 text-xs">© 2026 Western Music Education RMUTT. All rights reserved.</p>
             </div>
         </div>
     </div>
 </footer>
 
+<script src="assets/js/site.js"></script>
 </body>
 </html>

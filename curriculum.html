@@ -1,315 +1,468 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Curriculum | Western Music Education</title>
-
-<script src="https://cdn.tailwindcss.com"></script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-body{
-font-family:'Prompt',sans-serif;
-}
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum — Western Music Education</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/theme.css">
 </head>
+<body class="bg-[#F8FAFC] text-slate-900 selection:bg-orange-500 selection:text-white">
 
-<body class="bg-slate-50">
+<div id="scroll-progress"></div>
 
-<nav class="bg-slate-950 text-white">
-<div class="max-w-7xl mx-auto px-6">
-<div class="flex justify-between items-center h-20">
+<!-- Unified Navigation -->
+<nav class="fixed top-0 left-0 w-full glass-nav z-50 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex justify-between items-center h-20">
+            <a href="index.html" class="flex items-center gap-3.5 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white shadow-lg shadow-orange-500/20 group-hover:scale-105 transition">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-white font-bold text-base sm:text-lg tracking-tight block leading-tight">
+                        Western Music Education
+                    </span>
+                    <span class="text-orange-400/90 text-xs font-medium tracking-wide block">
+                        Faculty of Fine and Applied Arts · RMUTT
+                    </span>
+                </div>
+            </a>
 
-<div>
-<h1 class="font-bold text-lg">Western Music Education</h1>
-<p class="text-yellow-400 text-sm">Faculty of Fine and Applied Arts</p>
-</div>
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium">
+                <a href="index.html" class="text-slate-300 hover:text-orange-400 transition">Home</a>
+                <a href="about.html" class="text-slate-300 hover:text-orange-400 transition">About Program</a>
+                <a href="curriculum.html" class="text-orange-400 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-orange-400 after:rounded-full">Curriculum</a>
+                <a href="faculty.html" class="text-slate-300 hover:text-orange-400 transition">Faculty</a>
+                <a href="news.html" class="text-slate-300 hover:text-orange-400 transition">News</a>
+                <a href="contact.html" class="bg-orange-500 hover:bg-orange-500 text-white font-semibold px-4 py-2 rounded-full transition shadow-md shadow-orange-500/20">Contact</a>
+            </div>
 
-<div class="hidden md:flex gap-8">
-<a href="index.html" class="hover:text-yellow-400 transition">Home</a>
-<a href="about.html" class="hover:text-yellow-400 transition">About Program</a>
-<a href="curriculum.html" class="text-yellow-400">Curriculum</a>
-<a href="faculty.html" class="hover:text-yellow-400 transition">Faculty</a>
-<a href="news.html" class="hover:text-yellow-400 transition">News</a>
-<a href="contact.html" class="hover:text-yellow-400 transition">Contact</a>
-</div>
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden text-white p-2 rounded-xl hover:bg-white/10 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
 
-</div>
-</div>
+        <div id="mobile-menu" class="hidden md:hidden pb-5 pt-2 border-t border-white/10 space-y-1">
+            <a href="index.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">Home</a>
+            <a href="about.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">About Program</a>
+            <a href="curriculum.html" class="block px-4 py-2.5 rounded-xl bg-orange-400/15 text-orange-400 font-semibold">Curriculum</a>
+            <a href="faculty.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">Faculty</a>
+            <a href="news.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">News</a>
+            <a href="contact.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">Contact</a>
+        </div>
+    </div>
 </nav>
 
-<section class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white py-24">
-<div class="max-w-7xl mx-auto px-6">
-
-<p class="uppercase tracking-[0.3em] text-yellow-400 mb-4">
-Western Music Education
-</p>
-
-<h1 class="text-5xl md:text-7xl font-bold">
-CURRICULUM
-</h1>
-
-<p class="mt-6 text-xl text-gray-300">
-Curriculum Mapping & Program Learning Outcomes
-</p>
-
-</div>
+<!-- Page Hero -->
+<section class="hero-conservatory pt-36 pb-24 text-white relative overflow-hidden">
+    <div class="absolute inset-0 music-staff-bg opacity-35 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <span class="text-xs uppercase tracking-[0.3em] text-orange-400 font-semibold block mb-4">
+            Western Music Education · RMUTT
+        </span>
+        <h1 class="font-display text-5xl sm:text-7xl font-bold leading-[0.95] tracking-tight">
+            CURRICULUM <span class="italic font-semibold text-orange-300">MAPPING</span>
+        </h1>
+        <p class="mt-6 text-lg sm:text-xl text-slate-200 max-w-2xl">
+            Curriculum Mapping &amp; Program Learning Outcomes (PLO 1 – PLO 7)
+        </p>
+    </div>
 </section>
 
+<!-- Curriculum Mapping Dashboard -->
 <section class="py-20">
-<div class="max-w-7xl mx-auto px-6">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+            <div>
+                <span class="text-xs uppercase tracking-[0.25em] text-orange-600 font-bold">Interactive Dashboard</span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-slate-900 mt-2">
+                    Course &amp; PLO Explorer
+                </h2>
+                <p class="text-slate-500 mt-1">คลิกที่การ์ด PLO เพื่อกรอง หรือค้นหาชื่อรายวิชาที่ต้องการ</p>
+            </div>
 
-<h2 class="text-4xl font-bold mb-2 text-slate-900">
-Curriculum Mapping Dashboard
-</h2>
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="relative">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input id="course-search" type="text" placeholder="ค้นหารายวิชา เช่น ทฤษฎี, สตูดิโอ..." class="pl-10 pr-4 py-2.5 rounded-full bg-white border border-slate-300 text-sm focus:outline-none focus:border-orange-500 w-64 shadow-sm">
+                </div>
+                <button onclick="filterPLO('all')" id="btn-show-all" class="px-4 py-2.5 rounded-full text-xs font-semibold bg-[#0A1D3D] text-white hover:bg-[#102A54] transition">แสดงทั้งหมด</button>
+            </div>
+        </div>
 
-<div class="w-24 h-1 bg-yellow-500 mb-10"></div>
+        <!-- PLO Stat Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4 mb-12 reveal">
+            <button onclick="filterPLO('plo1')" data-plo-btn="plo1" class="plo-stat-card bg-white rounded-2xl p-5 text-center border border-slate-200/80 shadow-sm hover:border-orange-400 hover:-translate-y-1 transition cursor-pointer">
+                <div class="font-display text-4xl font-bold text-orange-600">10</div>
+                <div class="font-mono-code text-xs font-bold text-slate-800 mt-1">PLO 1</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">รายวิชา</div>
+            </button>
+            <button onclick="filterPLO('plo2')" data-plo-btn="plo2" class="plo-stat-card bg-white rounded-2xl p-5 text-center border border-slate-200/80 shadow-sm hover:border-orange-400 hover:-translate-y-1 transition cursor-pointer">
+                <div class="font-display text-4xl font-bold text-orange-600">15</div>
+                <div class="font-mono-code text-xs font-bold text-slate-800 mt-1">PLO 2</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">รายวิชา</div>
+            </button>
+            <button onclick="filterPLO('plo3')" data-plo-btn="plo3" class="plo-stat-card bg-white rounded-2xl p-5 text-center border border-slate-200/80 shadow-sm hover:border-orange-400 hover:-translate-y-1 transition cursor-pointer">
+                <div class="font-display text-4xl font-bold text-orange-600">9</div>
+                <div class="font-mono-code text-xs font-bold text-slate-800 mt-1">PLO 3</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">รายวิชา</div>
+            </button>
+            <button onclick="filterPLO('plo4')" data-plo-btn="plo4" class="plo-stat-card bg-white rounded-2xl p-5 text-center border border-slate-200/80 shadow-sm hover:border-orange-400 hover:-translate-y-1 transition cursor-pointer">
+                <div class="font-display text-4xl font-bold text-orange-600">17</div>
+                <div class="font-mono-code text-xs font-bold text-slate-800 mt-1">PLO 4</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">รายวิชา</div>
+            </button>
+            <button onclick="filterPLO('plo5')" data-plo-btn="plo5" class="plo-stat-card bg-white rounded-2xl p-5 text-center border border-slate-200/80 shadow-sm hover:border-orange-400 hover:-translate-y-1 transition cursor-pointer">
+                <div class="font-display text-4xl font-bold text-orange-600">11</div>
+                <div class="font-mono-code text-xs font-bold text-slate-800 mt-1">PLO 5</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">รายวิชา</div>
+            </button>
+            <button onclick="filterPLO('plo6')" data-plo-btn="plo6" class="plo-stat-card bg-white rounded-2xl p-5 text-center border border-slate-200/80 shadow-sm hover:border-orange-400 hover:-translate-y-1 transition cursor-pointer">
+                <div class="font-display text-4xl font-bold text-orange-600">4</div>
+                <div class="font-mono-code text-xs font-bold text-slate-800 mt-1">PLO 6</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">รายวิชา</div>
+            </button>
+            <button onclick="filterPLO('plo7')" data-plo-btn="plo7" class="plo-stat-card bg-white rounded-2xl p-5 text-center border border-slate-200/80 shadow-sm hover:border-orange-400 hover:-translate-y-1 transition cursor-pointer">
+                <div class="font-display text-4xl font-bold text-orange-600">25</div>
+                <div class="font-mono-code text-xs font-bold text-slate-800 mt-1">PLO 7</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">รายวิชา</div>
+            </button>
+        </div>
 
-<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-16">
+        <!-- PLO Accordions -->
+        <div id="plo-container" class="space-y-5">
 
-<div class="bg-white rounded-3xl shadow-lg p-6 text-center hover:-translate-y-1 transition duration-300 border border-slate-100">
-<div class="text-4xl font-bold text-yellow-500">10</div>
-<div class="mt-2 text-slate-600 font-medium">PLO1 Courses</div>
-</div>
+            <details data-plo="plo1" class="plo-section group bg-white rounded-3xl shadow-[0_8px_30px_rgb(15,23,42,0.04)] border border-slate-200/70 p-7 sm:p-8" open>
+                <summary class="list-none cursor-pointer">
+                    <div class="flex justify-between items-start md:items-center flex-col md:flex-row gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono-code text-xs font-bold bg-[#0A1D3D] text-orange-400 px-3 py-1 rounded-full">PLO 1</span>
+                                <h3 class="text-xl font-bold text-slate-900 group-hover:text-orange-700 transition">พื้นฐานองค์ความรู้และการบูรณาการ</h3>
+                            </div>
+                            <p class="text-slate-600 mt-2.5 text-sm sm:text-base leading-relaxed">
+                                ใช้องค์ความรู้ ทักษะ และกระบวนการด้านดนตรีสากลเพื่อเป็นพื้นฐานในการเรียนรู้ ตลอดจนสามารถบูรณาการข้ามศาสตร์
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <span class="bg-orange-100 text-orange-800 px-4 py-1.5 rounded-full text-xs font-bold">10 รายวิชา</span>
+                            <svg class="w-5 h-5 text-slate-400 accordion-chevron transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                    </div>
+                </summary>
+                <div class="mt-6 pt-6 border-t border-slate-100 grid md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-700">
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">ดนตรีพื้นฐาน</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">สุนทรียศาสตร์</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">ทฤษฎีดนตรีตะวันตก</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">ประวัติและวรรณคดีดนตรีตะวันตก</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การอ่านออกเสียงโน้ตและพัฒนาโสตประสาท</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">หลักการประสานเสียง</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การเรียบเรียงเสียงประสาน</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">คีตลักษณ์และการวิเคราะห์</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">ดนตรีนานาชาติ</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การซ่อมแซมและบำรุงรักษาเครื่องดนตรี</div>
+                </div>
+            </details>
 
-<div class="bg-white rounded-3xl shadow-lg p-6 text-center hover:-translate-y-1 transition duration-300 border border-slate-100">
-<div class="text-4xl font-bold text-yellow-500">15</div>
-<div class="mt-2 text-slate-600 font-medium">PLO2 Courses</div>
-</div>
+            <details data-plo="plo2" class="plo-section group bg-white rounded-3xl shadow-[0_8px_30px_rgb(15,23,42,0.04)] border border-slate-200/70 p-7 sm:p-8">
+                <summary class="list-none cursor-pointer">
+                    <div class="flex justify-between items-start md:items-center flex-col md:flex-row gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono-code text-xs font-bold bg-[#0A1D3D] text-orange-400 px-3 py-1 rounded-full">PLO 2</span>
+                                <h3 class="text-xl font-bold text-slate-900 group-hover:text-orange-700 transition">การปฏิบัติดนตรีและเทคโนโลยีสมัยใหม่</h3>
+                            </div>
+                            <p class="text-slate-600 mt-2.5 text-sm sm:text-base leading-relaxed">
+                                ปฏิบัติด้านดนตรีสากล ตลอดจนสามารถต่อยอดองค์ความรู้ร่วมกับเทคโนโลยีสมัยใหม่เพื่อนำไปสู่การแสดงผลงาน
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <span class="bg-orange-100 text-orange-800 px-4 py-1.5 rounded-full text-xs font-bold">15 รายวิชา</span>
+                            <svg class="w-5 h-5 text-slate-400 accordion-chevron transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                    </div>
+                </summary>
+                <div class="mt-6 pt-6 border-t border-slate-100 grid md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-700">
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การอ่านออกเสียงโน้ตและพัฒนาโสตประสาท</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">หลักการประสานเสียง</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การเรียบเรียงเสียงประสาน</div>
+                    <div class="course-item bg-orange-50/70 border border-orange-200 p-3.5 rounded-xl font-semibold text-slate-900">ทักษะดนตรีตะวันตก 1-6 (6 รายวิชา)</div>
+                    <div class="course-item bg-orange-50/70 border border-orange-200 p-3.5 rounded-xl font-semibold text-slate-900">การประพันธ์ดนตรีตะวันตก 1-2 (2 รายวิชา)</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">ศิลปนิพนธ์</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การสร้างสรรค์ดนตรี</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">เทคโนโลยีคอมพิวเตอร์ดนตรี</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การบริหารจัดการพื้นฐานสำหรับงานสตูดิโอ</div>
+                </div>
+            </details>
 
-<div class="bg-white rounded-3xl shadow-lg p-6 text-center hover:-translate-y-1 transition duration-300 border border-slate-100">
-<div class="text-4xl font-bold text-yellow-500">9</div>
-<div class="mt-2 text-slate-600 font-medium">PLO3 Courses</div>
-</div>
+            <details data-plo="plo3" class="plo-section group bg-white rounded-3xl shadow-[0_8px_30px_rgb(15,23,42,0.04)] border border-slate-200/70 p-7 sm:p-8">
+                <summary class="list-none cursor-pointer">
+                    <div class="flex justify-between items-start md:items-center flex-col md:flex-row gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono-code text-xs font-bold bg-[#0A1D3D] text-orange-400 px-3 py-1 rounded-full">PLO 3</span>
+                                <h3 class="text-xl font-bold text-slate-900 group-hover:text-orange-700 transition">การสร้างสรรค์และบริหารจัดการเชิงธุรกิจ</h3>
+                            </div>
+                            <p class="text-slate-600 mt-2.5 text-sm sm:text-base leading-relaxed">
+                                วิเคราะห์ สังเคราะห์ข้อมูล และเรียนรู้ศาสตร์สมัยใหม่เพื่อนำมาประยุกต์ ออกแบบ สร้างสรรค์ผลงานผ่านกระบวนการบริหารจัดการเชิงรุกด้านดนตรีสากล
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <span class="bg-orange-100 text-orange-800 px-4 py-1.5 rounded-full text-xs font-bold">9 รายวิชา</span>
+                            <svg class="w-5 h-5 text-slate-400 accordion-chevron transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                    </div>
+                </summary>
+                <div class="mt-6 pt-6 border-t border-slate-100 grid md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-700">
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">คีตลักษณ์และการวิเคราะห์</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">ดนตรีนานาชาติ</div>
+                    <div class="course-item bg-orange-50/70 border border-orange-200 p-3.5 rounded-xl font-semibold text-slate-900">การประพันธ์ดนตรีตะวันตก 1-2 (2 รายวิชา)</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">โครงร่างศิลปนิพนธ์</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">ศิลปนิพนธ์</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การบริหารจัดการนวัตกรรมดนตรี</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การสร้างสรรค์ดนตรี</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การบริหารจัดการพื้นฐานสำหรับงานสตูดิโอ</div>
+                </div>
+            </details>
 
-<div class="bg-white rounded-3xl shadow-lg p-6 text-center hover:-translate-y-1 transition duration-300 border border-slate-100">
-<div class="text-4xl font-bold text-yellow-500">17</div>
-<div class="mt-2 text-slate-600 font-medium">PLO4 Courses</div>
-</div>
+            <details data-plo="plo4" class="plo-section group bg-white rounded-3xl shadow-[0_8px_30px_rgb(15,23,42,0.04)] border border-slate-200/70 p-7 sm:p-8">
+                <summary class="list-none cursor-pointer">
+                    <div class="flex justify-between items-start md:items-center flex-col md:flex-row gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono-code text-xs font-bold bg-[#0A1D3D] text-orange-400 px-3 py-1 rounded-full">PLO 4</span>
+                                <h3 class="text-xl font-bold text-slate-900 group-hover:text-orange-700 transition">วิชาชีพครูและการจัดการเรียนรู้</h3>
+                            </div>
+                            <p class="text-slate-600 mt-2.5 text-sm sm:text-base leading-relaxed">
+                                ประยุกต์ความรู้ด้านวิชาชีพตามการเปลี่ยนแปลงของโลก สู่การจัดการเรียนรู้ตามจรรยาบรรณวิชาชีพ
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <span class="bg-orange-100 text-orange-800 px-4 py-1.5 rounded-full text-xs font-bold">17 รายวิชา</span>
+                            <svg class="w-5 h-5 text-slate-400 accordion-chevron transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                    </div>
+                </summary>
+                <div class="mt-6 pt-6 border-t border-slate-100 grid md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-700">
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">ดนตรีนานาชาติ</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">วิธีสอนและเทคนิคการสอนดนตรีตะวันตก</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">สัมมนาดนตรี</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">นวัตศิลป์เพื่อชุมชน</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การสร้างสรรค์ดนตรี</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">จิตวิทยาสำหรับครู</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">บริบททางการศึกษาและปรัชญาเศรษฐกิจพอเพียง</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การประกันคุณภาพการศึกษา</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การวัดและประเมินผลการเรียนรู้</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การวิจัยสำหรับวิชาชีพครู</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">นวัตกรรมการพัฒนาหลักสูตร</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">วิทยาการจัดการเรียนรู้</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">จรรยาบรรณและจิตวิญญาณความเป็นครู</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">ภาษาและวัฒนธรรมสำหรับครู</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">สื่อและเทคโนโลยีเพื่อการเรียนรู้</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การฝึกปฏิบัติวิชาชีพระหว่างเรียน 3</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การปฏิบัติการสอนในสถานศึกษา</div>
+                </div>
+            </details>
 
-<div class="bg-white rounded-3xl shadow-lg p-6 text-center hover:-translate-y-1 transition duration-300 border border-slate-100">
-<div class="text-4xl font-bold text-yellow-500">11</div>
-<div class="mt-2 text-slate-600 font-medium">PLO5 Courses</div>
-</div>
+            <details data-plo="plo5" class="plo-section group bg-white rounded-3xl shadow-[0_8px_30px_rgb(15,23,42,0.04)] border border-slate-200/70 p-7 sm:p-8">
+                <summary class="list-none cursor-pointer">
+                    <div class="flex justify-between items-start md:items-center flex-col md:flex-row gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono-code text-xs font-bold bg-[#0A1D3D] text-orange-400 px-3 py-1 rounded-full">PLO 5</span>
+                                <h3 class="text-xl font-bold text-slate-900 group-hover:text-orange-700 transition">การวิจัย พัฒนา และสื่อสารทางวิชาการ</h3>
+                            </div>
+                            <p class="text-slate-600 mt-2.5 text-sm sm:text-base leading-relaxed">
+                                ประยุกต์ใช้ความรู้และพัฒนางานดนตรีสากล สามารถสื่อสาร นำเสนอข้อมูลในรูปแบบผลงานทางวิชาการ เพื่อถ่ายทอดองค์ความรู้สู่ชุมชนและสังคม
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <span class="bg-orange-100 text-orange-800 px-4 py-1.5 rounded-full text-xs font-bold">11 รายวิชา</span>
+                            <svg class="w-5 h-5 text-slate-400 accordion-chevron transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                    </div>
+                </summary>
+                <div class="mt-6 pt-6 border-t border-slate-100 grid md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-700">
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">คีตลักษณ์และการวิเคราะห์</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">ดนตรีนานาชาติ</div>
+                    <div class="course-item bg-orange-50/70 border border-orange-200 p-3.5 rounded-xl font-semibold text-slate-900">การประพันธ์ดนตรีตะวันตก 1-2 (2 รายวิชา)</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">โครงร่างศิลปนิพนธ์</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">ศิลปนิพนธ์</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การบริหารจัดการนวัตกรรมดนตรี</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">สัมมนาดนตรี</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">นวัตศิลป์เพื่อชุมชน</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การสร้างสรรค์ดนตรี</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การบริหารจัดการพื้นฐานสำหรับงานสตูดิโอ</div>
+                </div>
+            </details>
 
-<div class="bg-white rounded-3xl shadow-lg p-6 text-center hover:-translate-y-1 transition duration-300 border border-slate-100">
-<div class="text-4xl font-bold text-yellow-500">4</div>
-<div class="mt-2 text-slate-600 font-medium">PLO6 Courses</div>
-</div>
+            <details data-plo="plo6" class="plo-section group bg-white rounded-3xl shadow-[0_8px_30px_rgb(15,23,42,0.04)] border border-slate-200/70 p-7 sm:p-8">
+                <summary class="list-none cursor-pointer">
+                    <div class="flex justify-between items-start md:items-center flex-col md:flex-row gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono-code text-xs font-bold bg-[#0A1D3D] text-orange-400 px-3 py-1 rounded-full">PLO 6</span>
+                                <h3 class="text-xl font-bold text-slate-900 group-hover:text-orange-700 transition">การปฏิบัติหน้าที่ครูและชุมชน</h3>
+                            </div>
+                            <p class="text-slate-600 mt-2.5 text-sm sm:text-base leading-relaxed">
+                                ปฏิบัติหน้าที่ครู และสร้างเสริมสัมพันธ์กับผู้ปกครองและชุมชน
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <span class="bg-orange-100 text-orange-800 px-4 py-1.5 rounded-full text-xs font-bold">4 รายวิชา</span>
+                            <svg class="w-5 h-5 text-slate-400 accordion-chevron transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                    </div>
+                </summary>
+                <div class="mt-6 pt-6 border-t border-slate-100 grid md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-700">
+                    <div class="course-item bg-orange-50/70 border border-orange-200 p-3.5 rounded-xl font-semibold text-slate-900">การฝึกปฏิบัติวิชาชีพระหว่างเรียน 1-3 (3 รายวิชา)</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การปฏิบัติการสอนในสถานศึกษา</div>
+                </div>
+            </details>
 
-<div class="bg-white rounded-3xl shadow-lg p-6 text-center hover:-translate-y-1 transition duration-300 border border-slate-100">
-<div class="text-4xl font-bold text-yellow-500">25</div>
-<div class="mt-2 text-slate-600 font-medium">PLO7 Courses</div>
-</div>
+            <details data-plo="plo7" class="plo-section group bg-white rounded-3xl shadow-[0_8px_30px_rgb(15,23,42,0.04)] border border-slate-200/70 p-7 sm:p-8">
+                <summary class="list-none cursor-pointer">
+                    <div class="flex justify-between items-start md:items-center flex-col md:flex-row gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono-code text-xs font-bold bg-[#0A1D3D] text-orange-400 px-3 py-1 rounded-full">PLO 7</span>
+                                <h3 class="text-xl font-bold text-slate-900 group-hover:text-orange-700 transition">บุคลิกภาพความเป็นครูและภาวะผู้นำ</h3>
+                            </div>
+                            <p class="text-slate-600 mt-2.5 text-sm sm:text-base leading-relaxed">
+                                แสดงตนเป็นครูตามจรรยาบรรณวิชาชีพ โดยตระหนักถึงจริตและขนบธรรมเนียมด้านดนตรีสากล เพื่อพัฒนาตนเองและเรียนรู้ตลอดชีวิต คิดสร้างสรรค์ แก้ปัญหา ทำงานแบบมีส่วนร่วม สื่อสารอย่างเหมาะสมตามภาวะการณ์ แสดงภาวะผู้นำ มีความรับผิดชอบ และเป็นแบบอย่างของผู้เรียน ชุมชน และสังคม
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <span class="bg-orange-100 text-orange-800 px-4 py-1.5 rounded-full text-xs font-bold">25 รายวิชา</span>
+                            <svg class="w-5 h-5 text-slate-400 accordion-chevron transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                    </div>
+                </summary>
+                <div class="mt-6 pt-6 border-t border-slate-100 grid md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-700">
+                    <div class="course-item bg-orange-50/70 border border-orange-200 p-3.5 rounded-xl font-semibold text-slate-900">ทักษะดนตรีตะวันตก 1-6 (6 รายวิชา)</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">คีตลักษณ์และการวิเคราะห์</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">ดนตรีนานาชาติ</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การซ่อมแซมและบำรุงรักษาเครื่องดนตรี</div>
+                    <div class="course-item bg-orange-50/70 border border-orange-200 p-3.5 rounded-xl font-semibold text-slate-900">การประพันธ์ดนตรีตะวันตก 1-2 (2 รายวิชา)</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">โครงร่างศิลปนิพนธ์</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">ศิลปนิพนธ์</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">วิธีสอนและเทคนิคการสอนดนตรีตะวันตก</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การบริหารจัดการนวัตกรรมดนตรี</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">สัมมนาดนตรี</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">นวัตศิลป์เพื่อชุมชน</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การสร้างสรรค์ดนตรี</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">เทคโนโลยีคอมพิวเตอร์ดนตรี</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การบริหารจัดการพื้นฐานสำหรับงานสตูดิโอ</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">จรรยาบรรณและจิตวิญญาณความเป็นครู</div>
+                    <div class="course-item bg-orange-50/70 border border-orange-200 p-3.5 rounded-xl font-semibold text-slate-900">การฝึกปฏิบัติวิชาชีพระหว่างเรียน 1-3 (3 รายวิชา)</div>
+                    <div class="course-item bg-[#F8FAFC] border border-slate-200/70 p-3.5 rounded-xl">การปฏิบัติการสอนในสถานศึกษา</div>
+                </div>
+            </details>
 
-</div>
-
-<div class="space-y-6">
-
-<details class="group bg-white rounded-3xl shadow-lg border border-slate-100 p-8 cursor-pointer" open>
-<summary class="list-none">
-<div class="flex justify-between items-start md:items-center flex-col md:flex-row gap-4">
-<div>
-<h3 class="text-2xl font-bold text-slate-900 group-hover:text-yellow-600 transition">PLO1</h3>
-<p class="text-slate-600 font-medium mt-2">
-ใช้องค์ความรู้ ทักษะ และกระบวนการด้านดนตรีสากลเพื่อเป็นพื้นฐานในการเรียนรู้ ตลอดจนสามารถบูรณาการข้ามศาสตร์ </p>
-</div>
-<span class="bg-yellow-100 text-yellow-700 px-4 py-2 rounded-full font-medium whitespace-nowrap">
-10 รายวิชา </span>
-</div>
-</summary>
-<div class="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-700">
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">ดนตรีพื้นฐาน</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">สุนทรียศาสตร์</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">ทฤษฎีดนตรีตะวันตก</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">ประวัติและวรรณคดีดนตรีตะวันตก</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การอ่านออกเสียงโน้ตและพัฒนาโสตประสาท</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">หลักการประสานเสียง</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การเรียบเรียงเสียงประสาน</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">คีตลักษณ์และการวิเคราะห์</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">ดนตรีนานาชาติ</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การซ่อมแซมและบำรุงรักษาเครื่องดนตรี</div>
-</div>
-</details>
-
-<details class="group bg-white rounded-3xl shadow-lg border border-slate-100 p-8 cursor-pointer">
-<summary class="list-none">
-<div class="flex justify-between items-start md:items-center flex-col md:flex-row gap-4">
-<div>
-<h3 class="text-2xl font-bold text-slate-900 group-hover:text-yellow-600 transition">PLO2</h3>
-<p class="text-slate-600 font-medium mt-2">
-ปฏิบัติด้านดนตรีสากล ตลอดจนสามารถต่อยอดองค์ความรู้ร่วมกับเทคโนโลยีสมัยใหม่เพื่อนำไปสู่การแสดงผลงาน </p>
-</div>
-<span class="bg-yellow-100 text-yellow-700 px-4 py-2 rounded-full font-medium whitespace-nowrap">
-15 รายวิชา </span>
-</div>
-</summary>
-<div class="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-700">
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การอ่านออกเสียงโน้ตและพัฒนาโสตประสาท</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">หลักการประสานเสียง</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การเรียบเรียงเสียงประสาน</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl font-medium text-slate-900">ทักษะดนตรีตะวันตก 1-6 (6 รายวิชา)</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl font-medium text-slate-900">การประพันธ์ดนตรีตะวันตก 1-2 (2 รายวิชา)</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">ศิลปนิพนธ์</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การสร้างสรรค์ดนตรี</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">เทคโนโลยีคอมพิวเตอร์ดนตรี</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การบริหารจัดการพื้นฐานสำหรับงานสตูดิโอ</div>
-</div>
-</details>
-
-<details class="group bg-white rounded-3xl shadow-lg border border-slate-100 p-8 cursor-pointer">
-<summary class="list-none">
-<div class="flex justify-between items-start md:items-center flex-col md:flex-row gap-4">
-<div>
-<h3 class="text-2xl font-bold text-slate-900 group-hover:text-yellow-600 transition">PLO3</h3>
-<p class="text-slate-600 font-medium mt-2">
-วิเคราะห์ สังเคราะห์ข้อมูล และเรียนรู้ศาสตร์สมัยใหม่เพื่อนำมาประยุกต์ ออกแบบ สร้างสรรค์ผลงานผ่านกระบวนการบริหารจัดการเชิงรุกด้านดนตรีสากล </p>
-</div>
-<span class="bg-yellow-100 text-yellow-700 px-4 py-2 rounded-full font-medium whitespace-nowrap">
-9 รายวิชา </span>
-</div>
-</summary>
-<div class="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-700">
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">คีตลักษณ์และการวิเคราะห์</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">ดนตรีนานาชาติ</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl font-medium text-slate-900">การประพันธ์ดนตรีตะวันตก 1-2 (2 รายวิชา)</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">โครงร่างศิลปนิพนธ์</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">ศิลปนิพนธ์</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การบริหารจัดการนวัตกรรมดนตรี</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การสร้างสรรค์ดนตรี</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การบริหารจัดการพื้นฐานสำหรับงานสตูดิโอ</div>
-</div>
-</details>
-
-<details class="group bg-white rounded-3xl shadow-lg border border-slate-100 p-8 cursor-pointer">
-<summary class="list-none">
-<div class="flex justify-between items-start md:items-center flex-col md:flex-row gap-4">
-<div>
-<h3 class="text-2xl font-bold text-slate-900 group-hover:text-yellow-600 transition">PLO4</h3>
-<p class="text-slate-600 font-medium mt-2">
-ประยุกต์ความรู้ด้านวิชาชีพตามการเปลี่ยนแปลงของโลก สู่การจัดการเรียนรู้ตามจรรยาบรรณวิชาชีพ </p>
-</div>
-<span class="bg-yellow-100 text-yellow-700 px-4 py-2 rounded-full font-medium whitespace-nowrap">
-17 รายวิชา </span>
-</div>
-</summary>
-<div class="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-700">
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">ดนตรีนานาชาติ</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">วิธีสอนและเทคนิคการสอนดนตรีตะวันตก</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">สัมมนาดนตรี</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">นวัตศิลป์เพื่อชุมชน</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การสร้างสรรค์ดนตรี</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">จิตวิทยาสำหรับครู</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">บริบททางการศึกษาและปรัชญาเศรษฐกิจพอเพียง</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การประกันคุณภาพการศึกษา</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การวัดและประเมินผลการเรียนรู้</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การวิจัยสำหรับวิชาชีพครู</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">นวัตกรรมการพัฒนาหลักสูตร</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">วิทยาการจัดการเรียนรู้</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">จรรยาบรรณและจิตวิญญาณความเป็นครู</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">ภาษาและวัฒนธรรมสำหรับครู</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">สื่อและเทคโนโลยีเพื่อการเรียนรู้</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การฝึกปฏิบัติวิชาชีพระหว่างเรียน 3</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การปฏิบัติการสอนในสถานศึกษา</div>
-</div>
-</details>
-
-<details class="group bg-white rounded-3xl shadow-lg border border-slate-100 p-8 cursor-pointer">
-<summary class="list-none">
-<div class="flex justify-between items-start md:items-center flex-col md:flex-row gap-4">
-<div>
-<h3 class="text-2xl font-bold text-slate-900 group-hover:text-yellow-600 transition">PLO5</h3>
-<p class="text-slate-600 font-medium mt-2">
-ประยุกต์ใช้ความรู้และพัฒนางานดนตรีสากล สามารถสื่อสาร นำเสนอข้อมูลในรูปแบบผลงานทางวิชาการ เพื่อถ่ายทอดองค์ความรู้สู่ชุมชนและสังคม </p>
-</div>
-<span class="bg-yellow-100 text-yellow-700 px-4 py-2 rounded-full font-medium whitespace-nowrap">
-11 รายวิชา </span>
-</div>
-</summary>
-<div class="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-700">
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">คีตลักษณ์และการวิเคราะห์</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">ดนตรีนานาชาติ</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl font-medium text-slate-900">การประพันธ์ดนตรีตะวันตก 1-2 (2 รายวิชา)</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">โครงร่างศิลปนิพนธ์</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">ศิลปนิพนธ์</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การบริหารจัดการนวัตกรรมดนตรี</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">สัมมนาดนตรี</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">นวัตศิลป์เพื่อชุมชน</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การสร้างสรรค์ดนตรี</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การบริหารจัดการพื้นฐานสำหรับงานสตูดิโอ</div>
-</div>
-</details>
-
-<details class="group bg-white rounded-3xl shadow-lg border border-slate-100 p-8 cursor-pointer">
-<summary class="list-none">
-<div class="flex justify-between items-start md:items-center flex-col md:flex-row gap-4">
-<div>
-<h3 class="text-2xl font-bold text-slate-900 group-hover:text-yellow-600 transition">PLO6</h3>
-<p class="text-slate-600 font-medium mt-2">
-ปฏิบัติหน้าที่ครู และสร้างเสริมสัมพันธ์กับผู้ปกครองและชุมชน </p>
-</div>
-<span class="bg-yellow-100 text-yellow-700 px-4 py-2 rounded-full font-medium whitespace-nowrap">
-4 รายวิชา </span>
-</div>
-</summary>
-<div class="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-700">
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl font-medium text-slate-900">การฝึกปฏิบัติวิชาชีพระหว่างเรียน 1-3 (3 รายวิชา)</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การปฏิบัติการสอนในสถานศึกษา</div>
-</div>
-</details>
-
-<details class="group bg-white rounded-3xl shadow-lg border border-slate-100 p-8 cursor-pointer">
-<summary class="list-none">
-<div class="flex justify-between items-start md:items-center flex-col md:flex-row gap-4">
-<div>
-<h3 class="text-2xl font-bold text-slate-900 group-hover:text-yellow-600 transition">PLO7</h3>
-<p class="text-slate-600 font-medium mt-2">
-แสดงตนเป็นครูตามจรรยาบรรณวิชาชีพ โดยตระหนักถึงจริตและขนบธรรมเนียมด้านดนตรีสากล เพื่อพัฒนาตนเองและเรียนรู้ตลอดชีวิต คิดสร้างสรรค์ แก้ปัญหา ทำงานแบบมีส่วนร่วม สื่อสารอย่างเหมาะสมตามภาวะการณ์ แสดงภาวะผู้นำ มีความรับผิดชอบ และเป็นแบบอย่างของผู้เรียน ชุมชน และสังคม </p>
-</div>
-<span class="bg-yellow-100 text-yellow-700 px-4 py-2 rounded-full font-medium whitespace-nowrap">
-25 รายวิชา </span>
-</div>
-</summary>
-<div class="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-700">
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl font-medium text-slate-900">ทักษะดนตรีตะวันตก 1-6 (6 รายวิชา)</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">คีตลักษณ์และการวิเคราะห์</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">ดนตรีนานาชาติ</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การซ่อมแซมและบำรุงรักษาเครื่องดนตรี</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl font-medium text-slate-900">การประพันธ์ดนตรีตะวันตก 1-2 (2 รายวิชา)</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">โครงร่างศิลปนิพนธ์</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">ศิลปนิพนธ์</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">วิธีสอนและเทคนิคการสอนดนตรีตะวันตก</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การบริหารจัดการนวัตกรรมดนตรี</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">สัมมนาดนตรี</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">นวัตศิลป์เพื่อชุมชน</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การสร้างสรรค์ดนตรี</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">เทคโนโลยีคอมพิวเตอร์ดนตรี</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การบริหารจัดการพื้นฐานสำหรับงานสตูดิโอ</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">จรรยาบรรณและจิตวิญญาณความเป็นครู</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl font-medium text-slate-900">การฝึกปฏิบัติวิชาชีพระหว่างเรียน 1-3 (3 รายวิชา)</div>
-<div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">การปฏิบัติการสอนในสถานศึกษา</div>
-</div>
-</details>
-
-</div>
-</div>
+        </div>
+    </div>
 </section>
 
-<footer class="bg-slate-950 py-10 mt-10">
-<div class="max-w-7xl mx-auto px-6 text-center md:text-left flex flex-col md:flex-row justify-between items-center">
-<div>
-<p class="font-bold text-white text-lg">Western Music Education</p>
-<p class="text-gray-400 mt-1">Faculty of Fine and Applied Arts</p>
-</div>
-<div class="mt-4 md:mt-0 text-sm text-gray-500">
-&copy; 2026 Western Music Education. All rights reserved.
-</div>
-</div>
+<!-- Unified Footer -->
+<footer class="bg-[#06132A] text-white py-16 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-12 gap-10 items-start">
+            <div class="md:col-span-6">
+                <h3 class="font-display text-3xl font-bold text-white">Western Music Education</h3>
+                <p class="text-orange-400 font-medium mt-1 mb-4 text-sm">Faculty of Fine and Applied Arts</p>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Rajamangala University of Technology Thanyaburi (RMUTT)<br>
+                    39 Moo 1, Klong 6, Khlong Luang, Pathum Thani 12110
+                </p>
+            </div>
+            <div class="md:col-span-3 space-y-2.5 text-sm">
+                <p class="text-xs uppercase tracking-widest text-slate-500 font-semibold mb-3">Navigation</p>
+                <a href="index.html" class="block text-slate-300 hover:text-orange-400 transition">Home</a>
+                <a href="about.html" class="block text-slate-300 hover:text-orange-400 transition">About Program</a>
+                <a href="curriculum.html" class="block text-slate-300 hover:text-orange-400 transition">Curriculum</a>
+                <a href="faculty.html" class="block text-slate-300 hover:text-orange-400 transition">Faculty</a>
+                <a href="news.html" class="block text-slate-300 hover:text-orange-400 transition">News</a>
+                <a href="contact.html" class="block text-slate-300 hover:text-orange-400 transition">Contact</a>
+            </div>
+            <div class="md:col-span-3 md:text-right">
+                <p class="text-xs uppercase tracking-widest text-slate-500 font-semibold mb-3">Connect</p>
+                <div class="flex gap-3 md:justify-end mb-5">
+                    <a href="contact.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold hover:bg-orange-500 hover:text-white transition">FB</a>
+                    <a href="contact.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold hover:bg-orange-500 hover:text-white transition">IG</a>
+                    <a href="contact.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold hover:bg-orange-500 hover:text-white transition">YT</a>
+                </div>
+                <p class="text-slate-500 text-xs">© 2026 Western Music Education RMUTT. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
 </footer>
 
+<script src="assets/js/site.js"></script>
+<script>
+function filterPLO(ploId) {
+    const sections = document.querySelectorAll('.plo-section');
+    const btns = document.querySelectorAll('[data-plo-btn]');
+    const allBtn = document.getElementById('btn-show-all');
+
+    btns.forEach(b => b.classList.remove('ring-2', 'ring-orange-500', 'bg-orange-50/50'));
+
+    if (ploId === 'all') {
+        sections.forEach(s => s.classList.remove('hidden'));
+        allBtn.classList.add('bg-slate-900', 'text-white');
+        return;
+    }
+
+    const activeBtn = document.querySelector(`[data-plo-btn="${ploId}"]`);
+    if (activeBtn) activeBtn.classList.add('ring-2', 'ring-orange-500', 'bg-orange-50/50');
+
+    sections.forEach(s => {
+        if (s.dataset.plo === ploId) {
+            s.classList.remove('hidden');
+            s.setAttribute('open', '');
+        } else {
+            s.classList.add('hidden');
+        }
+    });
+}
+
+document.getElementById('course-search').addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    const sections = document.querySelectorAll('.plo-section');
+
+    if (!q) {
+        sections.forEach(s => {
+            s.classList.remove('hidden');
+            s.querySelectorAll('.course-item').forEach(c => c.classList.remove('hidden', 'ring-2', 'ring-orange-400'));
+        });
+        return;
+    }
+
+    sections.forEach(s => {
+        const items = s.querySelectorAll('.course-item');
+        let hasMatch = false;
+        items.forEach(c => {
+            if (c.textContent.toLowerCase().includes(q)) {
+                c.classList.remove('hidden');
+                c.classList.add('ring-2', 'ring-orange-400');
+                hasMatch = true;
+            } else {
+                c.classList.add('hidden');
+                c.classList.remove('ring-2', 'ring-orange-400');
+            }
+        });
+        if (hasMatch) {
+            s.classList.remove('hidden');
+            s.setAttribute('open', '');
+        } else {
+            s.classList.add('hidden');
+        }
+    });
+});
+</script>
 </body>
 </html>

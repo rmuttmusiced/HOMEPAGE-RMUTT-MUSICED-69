@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News &amp; Activities — Western Music Education</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 selection:bg-orange-500 selection:text-white">
+
+<div id="scroll-progress"></div>
+
+<!-- Unified Navigation -->
+<nav class="fixed top-0 left-0 w-full glass-nav z-50 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex justify-between items-center h-20">
+            <a href="index.html" class="flex items-center gap-3.5 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white shadow-lg shadow-orange-500/20 group-hover:scale-105 transition">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-white font-bold text-base sm:text-lg tracking-tight block leading-tight">
+                        Western Music Education
+                    </span>
+                    <span class="text-orange-400/90 text-xs font-medium tracking-wide block">
+                        Faculty of Fine and Applied Arts · RMUTT
+                    </span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium">
+                <a href="index.html" class="text-slate-300 hover:text-orange-400 transition">Home</a>
+                <a href="about.html" class="text-slate-300 hover:text-orange-400 transition">About Program</a>
+                <a href="curriculum.html" class="text-slate-300 hover:text-orange-400 transition">Curriculum</a>
+                <a href="faculty.html" class="text-slate-300 hover:text-orange-400 transition">Faculty</a>
+                <a href="news.html" class="text-orange-400 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-orange-400 after:rounded-full">News</a>
+                <a href="contact.html" class="bg-orange-500 hover:bg-orange-500 text-white font-semibold px-4 py-2 rounded-full transition shadow-md shadow-orange-500/20">Contact</a>
+            </div>
+
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden text-white p-2 rounded-xl hover:bg-white/10 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden pb-5 pt-2 border-t border-white/10 space-y-1">
+            <a href="index.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">Home</a>
+            <a href="about.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">About Program</a>
+            <a href="curriculum.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">Curriculum</a>
+            <a href="faculty.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">Faculty</a>
+            <a href="news.html" class="block px-4 py-2.5 rounded-xl bg-orange-400/15 text-orange-400 font-semibold">News</a>
+            <a href="contact.html" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Hero -->
+<section class="hero-conservatory pt-36 pb-24 text-white relative overflow-hidden">
+    <div class="absolute inset-0 music-staff-bg opacity-35 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <span class="text-xs uppercase tracking-[0.3em] text-orange-400 font-semibold block mb-4">
+            Western Music Education · RMUTT
+        </span>
+        <h1 class="font-display text-5xl sm:text-7xl font-bold leading-[0.95] tracking-tight">
+            NEWS &amp; <span class="italic font-semibold text-orange-300">ACTIVITIES</span>
+        </h1>
+        <p class="mt-4 font-thai text-slate-300 text-lg">
+            ข่าวสาร ประกาศรับสมัคร คอนเสิร์ต และกิจกรรมทางวิชาการของสาขาวิชา
+        </p>
+    </div>
+</section>
+
+<!-- News Content -->
+<section class="py-20">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap items-center gap-3 mb-12 reveal">
+            <button onclick="filterNews('all', this)" class="news-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-[#0A1D3D] text-white transition">ทั้งหมด (All)</button>
+            <button onclick="filterNews('Announcement', this)" class="news-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-slate-900 transition">Announcement</button>
+            <button onclick="filterNews('Activity', this)" class="news-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-slate-900 transition">Activity</button>
+            <button onclick="filterNews('Academic', this)" class="news-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-slate-900 transition">Academic</button>
+        </div>
+
+        <!-- News Grid -->
+        <div id="news-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <article data-category="Announcement" class="news-card reveal bg-white rounded-3xl overflow-hidden border border-slate-200/70 shadow-[0_8px_30px_rgb(15,23,42,0.04)] hover:shadow-xl transition duration-300 flex flex-col">
+                <div class="h-56 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=900&q=80" alt="ข่าวสารการรับสมัครนักศึกษาใหม่" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                    <span class="absolute top-4 left-4 bg-slate-950/85 text-orange-400 text-xs font-bold px-3.5 py-1 rounded-full">Announcement</span>
+                </div>
+                <div class="p-7 flex-1 flex flex-col">
+                    <span class="font-mono-code text-xs text-slate-400">ADMISSIONS · 2026</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-2 mb-3">ข่าวสารการรับสมัครนักศึกษาใหม่</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed flex-1">
+                        รายละเอียดข่าวสาร กำหนดการสอบปฏิบัติเครื่องดนตรี และเกณฑ์การรับสมัครนักศึกษาใหม่ประจำปีการศึกษา หลักสูตรศึกษาศาสตรบัณฑิต สาขาวิชาดนตรีสากลศึกษา (4 ปี)
+                    </p>
+                    <button onclick="openNewsModal('ข่าวสารการรับสมัครนักศึกษาใหม่', 'Announcement', 'รายละเอียดข่าวสารและกำหนดการรับสมัครนักศึกษาใหม่ ประจำปีการศึกษา 2569 หลักสูตรศึกษาศาสตรบัณฑิต สาขาวิชาดนตรีสากลศึกษา (4 ปี) คณะศิลปกรรมศาสตร์ มทร.ธัญบุรี ผู้สนใจสามารถเตรียมความพร้อมด้านการสอบปฏิบัติเครื่องดนตรีเอก ทฤษฎีดนตรีสากลเบื้องต้น และแฟ้มสะสมผลงาน (Portfolio) โดยติดตามประกาศอย่างเป็นทางการได้ที่เว็บไซต์รับสมัครของมหาวิทยาลัยหรือติดต่อสาขาวิชาโดยตรง')" class="mt-6 self-start text-sm font-bold text-slate-900 hover:text-orange-600 transition inline-flex items-center gap-1.5">
+                        อ่านรายละเอียด <span>→</span>
+                    </button>
+                </div>
+            </article>
+
+            <article data-category="Activity" class="news-card reveal bg-white rounded-3xl overflow-hidden border border-slate-200/70 shadow-[0_8px_30px_rgb(15,23,42,0.04)] hover:shadow-xl transition duration-300 flex flex-col">
+                <div class="h-56 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=900&q=80" alt="คอนเสิร์ตประจำปีของสาขาวิชา" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                    <span class="absolute top-4 left-4 bg-slate-950/85 text-orange-400 text-xs font-bold px-3.5 py-1 rounded-full">Activity</span>
+                </div>
+                <div class="p-7 flex-1 flex flex-col">
+                    <span class="font-mono-code text-xs text-slate-400">CONCERT · ANNUAL</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-2 mb-3">คอนเสิร์ตประจำปีของสาขาวิชา</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed flex-1">
+                        ขอเชิญร่วมชมการแสดงความสามารถทางดนตรีของนักศึกษาทั้งการบรรเลงเดี่ยว วงดนตรีคลาสสิก แจ๊ส และร่วมสมัย ในโครงการคอนเสิร์ตประจำปีของสาขาวิชา
+                    </p>
+                    <button onclick="openNewsModal('คอนเสิร์ตประจำปีของสาขาวิชา', 'Activity', 'ขอเชิญคณาจารย์ นักศึกษา ผู้ปกครอง และผู้สนใจทุกท่านร่วมรับชมการแสดงศักยภาพทางดนตรีของนักศึกษาสาขาวิชาดนตรีสากลศึกษา ทั้งการบรรเลงเดี่ยว (Solo Recital) การรวมวงแชมเบอร์ วงดนตรีร่วมสมัย และผลงานการเรียบเรียงเสียงประสาน ณ หอประชุมคณะศิลปกรรมศาสตร์ มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี')" class="mt-6 self-start text-sm font-bold text-slate-900 hover:text-orange-600 transition inline-flex items-center gap-1.5">
+                        อ่านรายละเอียด <span>→</span>
+                    </button>
+                </div>
+            </article>
+
+            <article data-category="Academic" class="news-card reveal bg-white rounded-3xl overflow-hidden border border-slate-200/70 shadow-[0_8px_30px_rgb(15,23,42,0.04)] hover:shadow-xl transition duration-300 flex flex-col">
+                <div class="h-56 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80" alt="โครงการอบรมเชิงปฏิบัติการทางดนตรี" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                    <span class="absolute top-4 left-4 bg-slate-950/85 text-orange-400 text-xs font-bold px-3.5 py-1 rounded-full">Academic</span>
+                </div>
+                <div class="p-7 flex-1 flex flex-col">
+                    <span class="font-mono-code text-xs text-slate-400">WORKSHOP · PEDAGOGY</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-2 mb-3">โครงการอบรมเชิงปฏิบัติการทางดนตรี</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed flex-1">
+                        กิจกรรมพัฒนาศักยภาพนักศึกษาด้านเทคนิคการสอนดนตรี การใช้เทคโนโลยีสตูดิโอ และสื่อดิจิทัลเพื่อการจัดการเรียนรู้ในศตวรรษที่ 21
+                    </p>
+                    <button onclick="openNewsModal('โครงการอบรมเชิงปฏิบัติการทางดนตรี', 'Academic', 'โครงการอบรมเชิงปฏิบัติการเพื่อเสริมสร้างสมรรถนะวิชาชีพครูดนตรีและเทคโนโลยีคอมพิวเตอร์ดนตรี โดยวิทยากรผู้ทรงคุณวุฒิ เพื่อให้นักศึกษาสามารถออกแบบสื่อการสอน บันทึกเสียง และบริหารจัดการห้องเรียนดนตรีสมัยใหม่ได้อย่างมีประสิทธิภาพ')" class="mt-6 self-start text-sm font-bold text-slate-900 hover:text-orange-600 transition inline-flex items-center gap-1.5">
+                        อ่านรายละเอียด <span>→</span>
+                    </button>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- News Detail Modal -->
+<div id="news-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-8 shadow-2xl relative">
+        <button onclick="closeNewsModal()" aria-label="Close" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+        <span id="modal-category" class="inline-block bg-orange-100 text-orange-800 text-xs font-bold px-3 py-1 rounded-full mb-3"></span>
+        <h3 id="modal-title" class="text-2xl font-bold text-slate-900 mb-4"></h3>
+        <p id="modal-body" class="text-slate-600 leading-relaxed text-base"></p>
+        <div class="mt-8 flex justify-end gap-3">
+            <a href="contact.html" class="px-5 py-2.5 rounded-full text-sm font-semibold bg-orange-500 hover:bg-orange-400 text-white transition">สอบถามข้อมูลเพิ่มเติม</a>
+            <button onclick="closeNewsModal()" class="px-5 py-2.5 rounded-full text-sm font-semibold bg-[#0A1D3D] text-white hover:bg-[#102A54] transition">ปิดหน้าต่าง</button>
+        </div>
+    </div>
+</div>
+
+<!-- Unified Footer -->
+<footer class="bg-[#06132A] text-white py-16 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-12 gap-10 items-start">
+            <div class="md:col-span-6">
+                <h3 class="font-display text-3xl font-bold text-white">Western Music Education</h3>
+                <p class="text-orange-400 font-medium mt-1 mb-4 text-sm">Faculty of Fine and Applied Arts</p>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Rajamangala University of Technology Thanyaburi (RMUTT)<br>
+                    39 Moo 1, Klong 6, Khlong Luang, Pathum Thani 12110
+                </p>
+            </div>
+            <div class="md:col-span-3 space-y-2.5 text-sm">
+                <p class="text-xs uppercase tracking-widest text-slate-500 font-semibold mb-3">Navigation</p>
+                <a href="index.html" class="block text-slate-300 hover:text-orange-400 transition">Home</a>
+                <a href="about.html" class="block text-slate-300 hover:text-orange-400 transition">About Program</a>
+                <a href="curriculum.html" class="block text-slate-300 hover:text-orange-400 transition">Curriculum</a>
+                <a href="faculty.html" class="block text-slate-300 hover:text-orange-400 transition">Faculty</a>
+                <a href="news.html" class="block text-slate-300 hover:text-orange-400 transition">News</a>
+                <a href="contact.html" class="block text-slate-300 hover:text-orange-400 transition">Contact</a>
+            </div>
+            <div class="md:col-span-3 md:text-right">
+                <p class="text-xs uppercase tracking-widest text-slate-500 font-semibold mb-3">Connect</p>
+                <div class="flex gap-3 md:justify-end mb-5">
+                    <a href="contact.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold hover:bg-orange-500 hover:text-white transition">FB</a>
+                    <a href="contact.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold hover:bg-orange-500 hover:text-white transition">IG</a>
+                    <a href="contact.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold hover:bg-orange-500 hover:text-white transition">YT</a>
+                </div>
+                <p class="text-slate-500 text-xs">© 2026 Western Music Education RMUTT. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script>
+function filterNews(cat, btn) {
+    document.querySelectorAll('.news-filter-btn').forEach(b => {
+        b.classList.remove('bg-slate-900', 'text-white');
+        b.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-700');
+    });
+    btn.classList.add('bg-slate-900', 'text-white');
+    btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-700');
+
+    document.querySelectorAll('.news-card').forEach(card => {
+        if (cat === 'all' || card.dataset.category === cat) {
+            card.classList.remove('hidden');
+        } else {
+            card.classList.add('hidden');
+        }
+    });
+}
+
+function openNewsModal(title, cat, body) {
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-category').textContent = cat;
+    document.getElementById('modal-body').textContent = body;
+    document.getElementById('news-modal').classList.remove('hidden');
+}
+
+function closeNewsModal() {
+    document.getElementById('news-modal').classList.add('hidden');
+}
+
+document.getElementById('news-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'news-modal') closeNewsModal();
+});
+</script>
+</body>
+</html>
