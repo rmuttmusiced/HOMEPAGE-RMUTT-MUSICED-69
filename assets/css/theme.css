@@ -43,7 +43,7 @@ body {
 
 /* Unified Bilingual Typography System */
 .hero-title-gradient {
-  background: linear-gradient(90deg, #FB923C 0%, #FDBA74 45%, #EA580C 100%);
+  background: linear-gradient(90deg, #FDBA74 0%, #FDE68A 50%, #F97316 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -51,7 +51,14 @@ body {
 
 .hero-subtitle-th {
   font-family: var(--font-thai);
-  color: #FB923C; /* Vivid RMUTT orange-400 for crisp Thai readability on dark navy */
+  display: inline-block;
+  line-height: 1.6;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  background: linear-gradient(90deg, #FDBA74 0%, #FDE68A 50%, #F97316 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   font-weight: 600;
 }
 
