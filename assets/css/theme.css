@@ -207,3 +207,34 @@ details[open] .accordion-chevron {
 ::-webkit-scrollbar-thumb:hover {
   background: #F97316;
 }
+
+/* Keyboard Focus Accessibility */
+:focus-visible {
+  outline: 2px solid #F97316;
+  outline-offset: 3px;
+}
+
+/* Editorial Hairline Rule */
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(249, 115, 22, 0.45), rgba(15, 23, 42, 0.12) 45%, transparent);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .eq-bar {
+    animation: none;
+    transform: scaleY(0.75);
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
